@@ -340,6 +340,7 @@
           '<button class="choice-btn" data-act="new"><span class="choice-num">1.</span><span>Mulai Cerita Baru</span></button>' +
           '<button class="choice-btn" data-act="load"><span class="choice-num">2.</span><span>Muat Save (Slot 1&ndash;3)</span></button>' +
           '<button class="choice-btn" data-act="gallery"><span class="choice-num">3.</span><span>Galeri Ending</span></button>' +
+          '<button class="choice-btn" data-act="reset"><span class="choice-num">4.</span><span class="dim">Reset Progres</span></button>' +
         '</div>' +
         '<div class="tip">Tip: tekan Space / Enter atau ketuk layar saat teks berjalan untuk langsung skip animasi ketik.</div>';
 
@@ -349,8 +350,31 @@
           if (act === "new") startGame(freshState());
           else if (act === "load") openLoadPanel(true);
           else if (act === "gallery") renderGallery();
+          else if (act === "reset") openResetPanel();
         });
       });
+    }
+
+    function openResetPanel() {
+      overlay.innerHTML =
+        '<div class="modal">' +
+          '<div class="bold crimson">RESET PROGRES &amp; SAVE?</div>' +
+          '<div class="dim" style="margin:6px 0 8px;">Semua ending terbuka dan Save Slot 1&ndash;3 di browser ini akan dihapus.</div>' +
+          '<div class="choices">' +
+            '<button class="choice-btn secret" id="confirm-reset"><span class="choice-num">1.</span><span class="choice-txt">Ya, reset ke 0/10</span></button>' +
+            '<button class="choice-btn" id="close-ov"><span class="choice-num">x.</span><span class="dim">Batal</span></button>' +
+          '</div>' +
+        '</div>';
+      document.getElementById("confirm-reset").addEventListener("click", function () {
+        try {
+          localStorage.removeItem(PROGRESS_KEY);
+          for (let s = 1; s <= MAX_SLOTS; s++) localStorage.removeItem(SLOT_PREFIX + s);
+        } catch (e) {}
+        clearOverlay();
+        showToast(">> Progres dan save direset ke 0/" + mainEnds.length + ".", "sage");
+        renderMenu();
+      });
+      document.getElementById("close-ov").addEventListener("click", clearOverlay);
     }
 
     function renderGallery() {
@@ -670,6 +694,7 @@
         if (k === "1") startGame(freshState());
         else if (k === "2") openLoadPanel(true);
         else if (k === "3") renderGallery();
+        else if (k === "4") openResetPanel();
         return;
       }
       if (viewMode === "gallery") {
