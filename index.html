@@ -207,7 +207,7 @@
     }
     .end-art svg {
       width: 100%;
-      max-width: 340px;
+      max-width: 420px;
       height: auto;
       display: block;
     }
@@ -502,17 +502,199 @@
 
     function getEndingArtSvg(nodeId) {
       const arts = {
-        bad_end_defy: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="90" x2="330" y2="20" stroke="#d75f5f" stroke-width="1.5" stroke-opacity="0.75"/><line x1="115" y1="56" x2="245" y2="56" stroke="#e5e5e5" stroke-width="2"/><polygon points="245,56 268,51 268,61" fill="#e5e5e5"/><circle cx="230" cy="56" r="2.5" fill="#0c0c0c"/><line x1="115" y1="56" x2="104" y2="52" stroke="#d7af87" stroke-width="2"/><circle cx="180" cy="55" r="42" fill="none" stroke="#d75f5f" stroke-opacity="0.22" stroke-dasharray="4 6"/></svg>',
-        bad_end_collapse: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><rect x="118" y="14" width="124" height="82" fill="none" stroke="#d75f5f" stroke-width="1.6" stroke-opacity="0.7"/><rect x="134" y="26" width="92" height="58" fill="none" stroke="#808080" stroke-width="1" stroke-dasharray="4 4"/><polyline points="150,14 176,44 166,60 198,96" fill="none" stroke="#e5e5e5" stroke-width="1.8"/><polyline points="176,44 214,34 242,50" fill="none" stroke="#d75f5f" stroke-width="1.4"/><line x1="118" y1="74" x2="166" y2="60" stroke="#d75f5f" stroke-width="1.1" stroke-opacity="0.6"/></svg>',
-        out_nama_clean: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><rect x="150" y="14" width="60" height="82" fill="#e5e5e5" fill-opacity="0.08" stroke="#87af87" stroke-width="1.6"/><polygon points="150,14 128,24 128,88 150,96" fill="#0c0c0c" stroke="#e5e5e5" stroke-width="1.3"/><line x1="180" y1="22" x2="180" y2="88" stroke="#d7af87" stroke-width="1" stroke-opacity="0.5"/><circle cx="232" cy="30" r="2" fill="#e5e5e5" fill-opacity="0.7"/><circle cx="250" cy="48" r="1.5" fill="#d7af87" fill-opacity="0.6"/><circle cx="226" cy="66" r="1.8" fill="#87af87" fill-opacity="0.6"/></svg>',
-        out_takut_lock: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><rect x="152" y="20" width="56" height="76" fill="none" stroke="#87afaf" stroke-width="1.5"/><path d="M126 18 Q180 -2 234 18 Q180 38 126 18 Z" fill="none" stroke="#d75f5f" stroke-width="1.4" stroke-opacity="0.85"/><circle cx="180" cy="18" r="4.5" fill="#d75f5f"/><circle cx="180" cy="18" r="1.8" fill="#0c0c0c"/><line x1="180" y1="96" x2="180" y2="36" stroke="#87af87" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.5"/></svg>',
-        out_bohong_clean: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><line x1="80" y1="84" x2="280" y2="84" stroke="#87af87" stroke-width="1.4" stroke-opacity="0.7"/><path d="M148 84 C146 62, 162 56, 156 36 C152 24, 164 16, 166 10" fill="none" stroke="#e5e5e5" stroke-width="1.4" stroke-opacity="0.7"/><path d="M182 84 C186 60, 174 48, 184 26 C188 18, 194 14, 198 12" fill="none" stroke="#d7af87" stroke-width="1.4" stroke-opacity="0.75"/><path d="M214 84 C210 66, 224 54, 218 38" fill="none" stroke="#87afaf" stroke-width="1.2" stroke-opacity="0.65"/></svg>',
-        out_broken_stay: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><polygon points="180,8 122,86 238,86" fill="#d7af87" fill-opacity="0.06"/><line x1="110" y1="86" x2="250" y2="86" stroke="#808080" stroke-width="1.5"/><path d="M162 64 L198 64 L194 86 L166 86 Z" fill="none" stroke="#d7af87" stroke-width="1.6"/><path d="M198 68 C208 68, 208 80, 195 80" fill="none" stroke="#d7af87" stroke-width="1.4"/><path d="M174 58 C170 48, 180 44, 176 34" fill="none" stroke="#e5e5e5" stroke-width="1.1" stroke-opacity="0.5"/><path d="M186 58 C182 48, 192 42, 188 32" fill="none" stroke="#e5e5e5" stroke-width="1.1" stroke-opacity="0.4"/></svg>',
-        epilogue_yandere: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><line x1="90" y1="55" x2="270" y2="55" stroke="#d75f5f" stroke-width="1.2" stroke-opacity="0.45"/><path d="M180 80 C180 80, 146 60, 146 39 C146 26, 157 18, 168 20 C175 21, 178 26, 180 30 C182 26, 185 21, 192 20 C203 18, 214 26, 214 39 C214 60, 180 80, 180 80 Z" fill="#d75f5f" fill-opacity="0.22" stroke="#d75f5f" stroke-width="1.8"/><rect x="172" y="47" width="16" height="14" rx="2" fill="#e5e5e5" fill-opacity="0.9"/><path d="M175 47 V42 A5 5 0 0 1 185 42 V47" fill="none" stroke="#e5e5e5" stroke-width="1.8"/></svg>',
-        epilogue_marriage: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><circle cx="180" cy="55" r="46" fill="#d7af87" fill-opacity="0.06"/><circle cx="164" cy="56" r="24" fill="none" stroke="#e5e5e5" stroke-width="2.2"/><circle cx="196" cy="56" r="24" fill="none" stroke="#d7af87" stroke-width="2.2"/><path d="M180 18 L183 25 L190 28 L183 31 L180 38 L177 31 L170 28 L177 25 Z" fill="#d7af87"/></svg>',
-        out_twist_mirror: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><ellipse cx="180" cy="55" rx="34" ry="44" fill="#87afaf" fill-opacity="0.08" stroke="#e5e5e5" stroke-width="1.8"/><ellipse cx="180" cy="55" rx="27" ry="37" fill="none" stroke="#d75f5f" stroke-width="1" stroke-opacity="0.65"/><polyline points="172,12 186,44 174,62 188,98" fill="none" stroke="#e5e5e5" stroke-width="1.5"/></svg>',
-        out_twist_true: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><rect x="142" y="12" width="76" height="86" fill="#e5e5e5" fill-opacity="0.05" stroke="#e5e5e5" stroke-width="1.5"/><line x1="154" y1="28" x2="206" y2="28" stroke="#808080" stroke-width="1.2"/><line x1="154" y1="40" x2="200" y2="40" stroke="#808080" stroke-width="1.2"/><line x1="154" y1="52" x2="192" y2="52" stroke="#808080" stroke-width="1.2"/><path d="M154 74 Q166 64, 174 74 T192 70" fill="none" stroke="#87af87" stroke-width="1.8"/><circle cx="204" cy="80" r="8" fill="#d75f5f"/></svg>',
-        secret_meta_true_bad: '<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><circle cx="180" cy="55" r="34" fill="#050203" stroke="#d75f5f" stroke-width="2"/><circle cx="180" cy="55" r="42" fill="none" stroke="#d75f5f" stroke-opacity="0.35" stroke-dasharray="2 5"/><line x1="70" y1="55" x2="146" y2="55" stroke="#d75f5f" stroke-opacity="0.55" stroke-width="1"/><line x1="214" y1="55" x2="290" y2="55" stroke="#d75f5f" stroke-opacity="0.55" stroke-width="1"/><circle cx="180" cy="55" r="3.5" fill="#d75f5f"/></svg>'
+        bad_end_defy: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gDefy" cx="50%" cy="48%" r="55%"><stop offset="0%" stop-color="#d75f5f" stop-opacity="0.28"/><stop offset="65%" stop-color="#1a0909" stop-opacity="0.7"/><stop offset="100%" stop-color="#080404"/></radialGradient>'
+          + '<linearGradient id="penDefy" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#808080"/><stop offset="50%" stop-color="#f5f5f5"/><stop offset="100%" stop-color="#a8a8a8"/></linearGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gDefy)"/>'
+          + '<g stroke="#2a1616" stroke-width="1.2" opacity="0.65"><rect x="148" y="10" width="124" height="90" fill="#120909"/><line x1="210" y1="10" x2="210" y2="100"/><line x1="148" y1="54" x2="272" y2="54"/></g>'
+          + '<g stroke="#e5e5e5" stroke-opacity="0.16" stroke-width="1"><line x1="165" y1="18" x2="160" y2="48"/><line x1="190" y1="24" x2="184" y2="62"/><line x1="235" y1="16" x2="229" y2="52"/><line x1="258" y1="30" x2="251" y2="78"/></g>'
+          + '<line x1="0" y1="104" x2="420" y2="104" stroke="#3a2020" stroke-width="2"/>'
+          + '<polygon points="0,104 420,104 420,150 0,150" fill="#0d0707"/>'
+          + '<path d="M52 126 L368 24" stroke="#d75f5f" stroke-width="1.6" stroke-opacity="0.85"/>'
+          + '<path d="M52 126 L368 24" stroke="#d75f5f" stroke-width="6" stroke-opacity="0.12"/>'
+          + '<g transform="translate(210,101) rotate(-3)">'
+          + '<rect x="-95" y="-3.5" width="155" height="7" rx="3" fill="url(#penDefy)"/>'
+          + '<polygon points="60,-3.5 92,0 60,3.5" fill="#f5f5f5"/>'
+          + '<circle cx="68" cy="0" r="1.6" fill="#0c0c0c"/>'
+          + '<rect x="-102" y="-4" width="12" height="8" rx="1.5" fill="#d7af87"/>'
+          + '</g>'
+          + '<ellipse cx="210" cy="112" rx="108" ry="6" fill="#000" fill-opacity="0.6"/>'
+          + '</svg>',
+
+        bad_end_collapse: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gCol" cx="50%" cy="50%" r="58%"><stop offset="0%" stop-color="#d75f5f" stop-opacity="0.42"/><stop offset="55%" stop-color="#190808"/><stop offset="100%" stop-color="#060303"/></radialGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gCol)"/>'
+          + '<polygon points="150,18 270,18 330,150 90,150" fill="#d75f5f" fill-opacity="0.06"/>'
+          + '<rect x="135" y="16" width="150" height="118" fill="none" stroke="#d75f5f" stroke-width="2" stroke-opacity="0.75"/>'
+          + '<rect x="155" y="30" width="110" height="90" fill="none" stroke="#808080" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>'
+          + '<rect x="176" y="44" width="68" height="62" fill="#0a0404" stroke="#d75f5f" stroke-opacity="0.5"/>'
+          + '<g fill="none" stroke="#f5f5f5" stroke-width="1.6" stroke-opacity="0.9">'
+          + '<polyline points="172,16 202,52 186,74 226,110 214,134"/>'
+          + '<polyline points="202,52 246,38 285,54"/>'
+          + '</g>'
+          + '<g fill="none" stroke="#d75f5f" stroke-width="1.2" stroke-opacity="0.85">'
+          + '<polyline points="135,92 186,74 242,88 285,72"/>'
+          + '<polyline points="226,110 258,120 278,134"/>'
+          + '</g>'
+          + '<polygon points="204,54 226,46 218,66" fill="#e5e5e5" fill-opacity="0.16"/>'
+          + '<polygon points="164,104 182,88 178,112" fill="#d75f5f" fill-opacity="0.22"/>'
+          + '<polygon points="244,96 262,102 248,118" fill="#e5e5e5" fill-opacity="0.14"/>'
+          + '</svg>',
+
+        out_nama_clean: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<linearGradient id="gDawnN" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e5e5e5" stop-opacity="0.65"/><stop offset="60%" stop-color="#87af87" stop-opacity="0.35"/><stop offset="100%" stop-color="#0c1110"/></linearGradient>'
+          + '<radialGradient id="gSpillN" cx="50%" cy="62%" r="55%"><stop offset="0%" stop-color="#e5e5e5" stop-opacity="0.25"/><stop offset="100%" stop-color="#0c1110" stop-opacity="0"/></radialGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="#0b100f"/>'
+          + '<rect width="420" height="150" fill="url(#gSpillN)"/>'
+          + '<polygon points="172,116 248,116 330,150 90,150" fill="#e5e5e5" fill-opacity="0.14"/>'
+          + '<rect x="172" y="18" width="76" height="98" fill="url(#gDawnN)" stroke="#87af87" stroke-width="1.4"/>'
+          + '<polygon points="172,18 144,28 144,126 172,116" fill="#101514" stroke="#e5e5e5" stroke-width="1.2" stroke-opacity="0.6"/>'
+          + '<circle cx="151" cy="74" r="2.2" fill="#d7af87"/>'
+          + '<line x1="0" y1="116" x2="172" y2="116" stroke="#24302d" stroke-width="1.4"/>'
+          + '<line x1="248" y1="116" x2="420" y2="116" stroke="#24302d" stroke-width="1.4"/>'
+          + '<g fill="#e5e5e5" opacity="0.72"><circle cx="268" cy="40" r="2.2"/><circle cx="288" cy="64" r="1.4"/><circle cx="262" cy="82" r="1.8"/><circle cx="308" cy="48" r="1.2"/></g>'
+          + '<g fill="#d7af87" opacity="0.55"><circle cx="122" cy="54" r="1.6"/><circle cx="106" cy="86" r="1.3"/><circle cx="292" cy="96" r="1.8"/></g>'
+          + '</svg>',
+
+        out_takut_lock: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gEyeT" cx="50%" cy="22%" r="45%"><stop offset="0%" stop-color="#d75f5f" stop-opacity="0.45"/><stop offset="60%" stop-color="#0d1111" stop-opacity="0"/></radialGradient>'
+          + '<linearGradient id="gDoorT" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#87afaf" stop-opacity="0.38"/><stop offset="100%" stop-color="#0c1110"/></linearGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="#0b1010"/>'
+          + '<rect width="420" height="150" fill="url(#gEyeT)"/>'
+          + '<polygon points="180,126 240,126 300,150 120,150" fill="#87afaf" fill-opacity="0.1"/>'
+          + '<path d="M180,126 L180,68 A30,26 0 0 1 240,68 L240,126 Z" fill="url(#gDoorT)" stroke="#87afaf" stroke-width="1.3" stroke-opacity="0.7"/>'
+          + '<path d="M142 30 Q210 -2 278 30 Q210 62 142 30 Z" fill="#12090a" stroke="#d75f5f" stroke-width="1.6"/>'
+          + '<circle cx="210" cy="30" r="11" fill="#d75f5f" fill-opacity="0.85"/>'
+          + '<circle cx="210" cy="30" r="4.8" fill="#080404"/>'
+          + '<circle cx="206" cy="26" r="1.8" fill="#f5f5f5"/>'
+          + '<line x1="210" y1="54" x2="210" y2="126" stroke="#d75f5f" stroke-width="1" stroke-dasharray="3 5" stroke-opacity="0.45"/>'
+          + '</svg>',
+
+        out_bohong_clean: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<linearGradient id="gSkyB" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#87afaf" stop-opacity="0.22"/><stop offset="55%" stop-color="#d7af87" stop-opacity="0.22"/><stop offset="100%" stop-color="#0c1110"/></linearGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gSkyB)"/>'
+          + '<rect x="132" y="14" width="156" height="104" fill="#0e1413" fill-opacity="0.35" stroke="#87af87" stroke-width="1.5" stroke-opacity="0.65"/>'
+          + '<line x1="210" y1="14" x2="210" y2="118" stroke="#87af87" stroke-opacity="0.4"/>'
+          + '<line x1="132" y1="64" x2="288" y2="64" stroke="#87af87" stroke-opacity="0.4"/>'
+          + '<line x1="80" y1="118" x2="340" y2="118" stroke="#d7af87" stroke-width="1.8" stroke-opacity="0.6"/>'
+          + '<path d="M174 118 C166 88, 192 78, 180 48 C172 30, 188 18, 196 8" fill="none" stroke="#e5e5e5" stroke-width="2" stroke-opacity="0.72"/>'
+          + '<path d="M208 118 C220 84, 196 68, 212 38 C218 24, 232 16, 236 6" fill="none" stroke="#d7af87" stroke-width="2" stroke-opacity="0.78"/>'
+          + '<path d="M244 118 C236 96, 256 80, 246 56" fill="none" stroke="#87afaf" stroke-width="1.6" stroke-opacity="0.65"/>'
+          + '<circle cx="210" cy="40" r="32" fill="#e5e5e5" fill-opacity="0.06"/>'
+          + '</svg>',
+
+        out_broken_stay: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gLamp" cx="50%" cy="18%" r="72%"><stop offset="0%" stop-color="#d7af87" stop-opacity="0.34"/><stop offset="50%" stop-color="#1d1610" stop-opacity="0.3"/><stop offset="100%" stop-color="#090808"/></radialGradient>'
+          + '<linearGradient id="gCup" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#8c7356"/><stop offset="50%" stop-color="#e5caa2"/><stop offset="100%" stop-color="#7a6248"/></linearGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gLamp)"/>'
+          + '<polygon points="210,16 116,120 304,120" fill="#d7af87" fill-opacity="0.08"/>'
+          + '<line x1="210" y1="0" x2="210" y2="16" stroke="#808080" stroke-width="1.5"/>'
+          + '<path d="M192 22 Q210 12 228 22 Z" fill="#2b241d" stroke="#d7af87" stroke-width="1.2"/>'
+          + '<rect x="0" y="114" width="420" height="36" fill="#0d0a08"/>'
+          + '<line x1="0" y1="114" x2="420" y2="114" stroke="#4a3b2c" stroke-width="1.8"/>'
+          + '<ellipse cx="210" cy="116" rx="34" ry="5" fill="#1b1510" stroke="#808080" stroke-opacity="0.5"/>'
+          + '<path d="M190 88 L230 88 L225 114 L195 114 Z" fill="url(#gCup)" opacity="0.9"/>'
+          + '<path d="M230 92 C241 92, 241 108, 226 108" fill="none" stroke="#d7af87" stroke-width="2"/>'
+          + '<path d="M202 80 C196 68, 210 62, 204 48" fill="none" stroke="#e5e5e5" stroke-width="1.3" stroke-opacity="0.5"/>'
+          + '<path d="M216 78 C210 66, 224 58, 218 44" fill="none" stroke="#e5e5e5" stroke-width="1.2" stroke-opacity="0.4"/>'
+          + '</svg>',
+
+        epilogue_yandere: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gYan" cx="50%" cy="50%" r="54%"><stop offset="0%" stop-color="#d75f5f" stop-opacity="0.44"/><stop offset="55%" stop-color="#22090f" stop-opacity="0.8"/><stop offset="100%" stop-color="#090306"/></radialGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gYan)"/>'
+          + '<path d="M150,150 L150,48 A60,38 0 0 1 270,48 L270,150" fill="#12060a" stroke="#d75f5f" stroke-opacity="0.45" stroke-width="1.5"/>'
+          + '<line x1="60" y1="76" x2="360" y2="76" stroke="#d75f5f" stroke-width="1.5" stroke-opacity="0.42"/>'
+          + '<line x1="120" y1="54" x2="300" y2="54" stroke="#e5e5e5" stroke-width="1" stroke-opacity="0.16"/>'
+          + '<line x1="120" y1="98" x2="300" y2="98" stroke="#e5e5e5" stroke-width="1" stroke-opacity="0.16"/>'
+          + '<path d="M210 112 C210 112, 162 84, 162 56 C162 39, 176 28, 191 31 C200 33, 206 40, 210 47 C214 40, 220 33, 229 31 C244 28, 258 39, 258 56 C258 84, 210 112, 210 112 Z" fill="#d75f5f" fill-opacity="0.28" stroke="#e06f7f" stroke-width="2"/>'
+          + '<rect x="196" y="66" width="28" height="22" rx="3" fill="#e5e5e5"/>'
+          + '<path d="M201 66 V58 A9 9 0 0 1 219 58 V66" fill="none" stroke="#e5e5e5" stroke-width="2.4"/>'
+          + '<circle cx="210" cy="76" r="2.6" fill="#22090f"/>'
+          + '<line x1="210" y1="77" x2="210" y2="82" stroke="#22090f" stroke-width="2"/>'
+          + '</svg>',
+
+        epilogue_marriage: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gMar" cx="50%" cy="46%" r="60%"><stop offset="0%" stop-color="#e8c38c" stop-opacity="0.34"/><stop offset="48%" stop-color="#2c2115" stop-opacity="0.45"/><stop offset="100%" stop-color="#0d0a07"/></radialGradient>'
+          + '<linearGradient id="gRayM" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5e3c3" stop-opacity="0.2"/><stop offset="100%" stop-color="#f5e3c3" stop-opacity="0"/></linearGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gMar)"/>'
+          + '<polygon points="40,0 190,0 320,150 130,150" fill="url(#gRayM)"/>'
+          + '<circle cx="210" cy="78" r="54" fill="#d7af87" fill-opacity="0.08"/>'
+          + '<line x1="60" y1="120" x2="360" y2="120" stroke="#5a452d" stroke-width="1.5" stroke-opacity="0.6"/>'
+          + '<ellipse cx="210" cy="122" rx="68" ry="6" fill="#000" fill-opacity="0.45"/>'
+          + '<circle cx="190" cy="80" r="30" fill="none" stroke="#f0f0f0" stroke-width="3.6"/>'
+          + '<circle cx="190" cy="80" r="25" fill="none" stroke="#808080" stroke-width="0.9" stroke-opacity="0.5"/>'
+          + '<circle cx="230" cy="80" r="30" fill="none" stroke="#e2b97e" stroke-width="3.6"/>'
+          + '<circle cx="230" cy="80" r="25" fill="none" stroke="#fff3d6" stroke-width="0.9" stroke-opacity="0.55"/>'
+          + '<path d="M210 24 L214 34 L224 38 L214 42 L210 52 L206 42 L196 38 L206 34 Z" fill="#f5e3c3"/>'
+          + '<circle cx="152" cy="48" r="1.8" fill="#f5e3c3" opacity="0.7"/><circle cx="268" cy="52" r="1.5" fill="#e2b97e" opacity="0.65"/>'
+          + '</svg>',
+
+        out_twist_mirror: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gMir" cx="50%" cy="48%" r="55%"><stop offset="0%" stop-color="#87afaf" stop-opacity="0.3"/><stop offset="60%" stop-color="#14181a"/><stop offset="100%" stop-color="#07090a"/></radialGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gMir)"/>'
+          + '<ellipse cx="210" cy="75" rx="46" ry="60" fill="#0d1416" stroke="#e5e5e5" stroke-width="2.2"/>'
+          + '<ellipse cx="210" cy="75" rx="39" ry="52" fill="#87afaf" fill-opacity="0.1" stroke="#d75f5f" stroke-width="1.2" stroke-opacity="0.7"/>'
+          + '<ellipse cx="204" cy="58" rx="11" ry="13" fill="#d75f5f" fill-opacity="0.22"/>'
+          + '<path d="M180 112 C182 88, 226 88, 228 112" fill="#d75f5f" fill-opacity="0.18"/>'
+          + '<ellipse cx="216" cy="58" rx="11" ry="13" fill="#e5e5e5" fill-opacity="0.2"/>'
+          + '<path d="M192 112 C194 88, 238 88, 240 112" fill="#e5e5e5" fill-opacity="0.14"/>'
+          + '<polyline points="200,16 218,54 202,78 220,134" fill="none" stroke="#f5f5f5" stroke-width="1.8"/>'
+          + '<polyline points="218,54 242,46" fill="none" stroke="#f5f5f5" stroke-width="1.1" stroke-opacity="0.75"/>'
+          + '</svg>',
+
+        out_twist_true: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gTrue" cx="50%" cy="50%" r="58%"><stop offset="0%" stop-color="#87af87" stop-opacity="0.22"/><stop offset="60%" stop-color="#111412"/><stop offset="100%" stop-color="#070807"/></radialGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gTrue)"/>'
+          + '<rect x="148" y="16" width="124" height="118" rx="2" fill="#181b19" stroke="#e5e5e5" stroke-width="1.4" stroke-opacity="0.85" transform="rotate(-2 210 75)"/>'
+          + '<g stroke="#808080" stroke-width="1.2" opacity="0.65">'
+          + '<line x1="168" y1="36" x2="246" y2="33"/>'
+          + '<line x1="168" y1="50" x2="238" y2="47"/>'
+          + '<line x1="169" y1="64" x2="224" y2="62"/>'
+          + '<line x1="170" y1="78" x2="240" y2="75"/>'
+          + '</g>'
+          + '<path d="M170 104 Q184 90, 194 104 T218 98" fill="none" stroke="#87af87" stroke-width="2.2"/>'
+          + '<circle cx="242" cy="108" r="13" fill="#a83232"/>'
+          + '<circle cx="242" cy="108" r="9.5" fill="none" stroke="#d7af87" stroke-width="1" stroke-opacity="0.7"/>'
+          + '<path d="M238 104 L242 113 L246 104" fill="none" stroke="#f5f5f5" stroke-width="1.5"/>'
+          + '</svg>',
+
+        secret_meta_true_bad: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs>'
+          + '<radialGradient id="gVoid" cx="50%" cy="50%" r="52%"><stop offset="0%" stop-color="#050203"/><stop offset="48%" stop-color="#d75f5f" stop-opacity="0.58"/><stop offset="72%" stop-color="#220508" stop-opacity="0.65"/><stop offset="100%" stop-color="#040102"/></radialGradient>'
+          + '</defs>'
+          + '<rect width="420" height="150" fill="url(#gVoid)"/>'
+          + '<line x1="0" y1="75" x2="420" y2="75" stroke="#d75f5f" stroke-opacity="0.35" stroke-width="1"/>'
+          + '<circle cx="210" cy="75" r="48" fill="none" stroke="#d75f5f" stroke-opacity="0.35" stroke-dasharray="3 6"/>'
+          + '<circle cx="210" cy="75" r="36" fill="#050203" stroke="#d75f5f" stroke-width="2.2"/>'
+          + '<g stroke="#e5e5e5" stroke-opacity="0.28" stroke-width="1">'
+          + '<line x1="92" y1="36" x2="122" y2="48"/><line x1="112" y1="118" x2="140" y2="102"/>'
+          + '<line x1="300" y1="48" x2="332" y2="34"/><line x1="286" y1="104" x2="314" y2="120"/>'
+          + '</g>'
+          + '<g stroke="#d75f5f" stroke-opacity="0.55" stroke-width="1">'
+          + '<line x1="78" y1="68" x2="142" y2="71"/><line x1="278" y1="79" x2="344" y2="82"/>'
+          + '</g>'
+          + '<circle cx="210" cy="75" r="3.5" fill="#d75f5f"/>'
+          + '</svg>'
       };
       return arts[nodeId] || "";
     }
