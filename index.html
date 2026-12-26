@@ -211,6 +211,72 @@
       height: auto;
       display: block;
     }
+    .dossier {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .dossier-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dossier-label {
+      color: var(--dim);
+      min-width: 128px;
+    }
+    .relic-panel {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .relic-head {
+      font-size: 12px;
+      color: var(--dim);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .relic-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .relic-slot {
+      border: 1px solid var(--border);
+      background: rgba(18, 18, 18, 0.72);
+      padding: 7px 6px;
+      font-size: 11px;
+      line-height: 1.3;
+      text-align: center;
+      color: var(--dim);
+      border-radius: 2px;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .relic-slot.unlocked {
+      border-color: var(--amber);
+      color: var(--text);
+      background: rgba(215, 175, 135, 0.08);
+    }
+    .relic-idx {
+      font-size: 10px;
+      color: var(--dim);
+      margin-bottom: 2px;
+    }
+    .relic-slot.unlocked .relic-idx {
+      color: var(--amber);
+    }
+    .choice-btn.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    @media (max-width: 600px) {
+      .relic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
   </style>
 </head>
 <body>
@@ -716,6 +782,151 @@
       return (ch || "-").repeat(96);
     }
 
+        const RELICS_KEY = "lv_relics_v1";
+    const MAX_RELICS = 10;
+
+    const RELIC_CATALOG = [
+      { id: "Segel Nama", desc: "Tinta perak berisi namamu yang dihafal Vespera." },
+      { id: "Keping Takut", desc: "Serpihan rasa takut yang kamu percayakan di tangannya." },
+      { id: "Tanda Kebohongan", desc: "Sisa kalimat 'aku baik-baik saja' yang akhirnya terbuka." },
+      { id: null, desc: "Slot sketsa #04 (belum terisi)" },
+      { id: null, desc: "Slot sketsa #05 (belum terisi)" },
+      { id: null, desc: "Slot sketsa #06 (belum terisi)" },
+      { id: null, desc: "Slot sketsa #07 (belum terisi)" },
+      { id: null, desc: "Slot sketsa #08 (belum terisi)" },
+      { id: null, desc: "Slot sketsa #09 (belum terisi)" },
+      { id: null, desc: "Slot sketsa #10 (belum terisi)" }
+    ];
+
+    const FLAG_LABELS = {
+      inp_nama: "Menyerahkan Nama",
+      inp_takut: "Menyerahkan Rasa Takut",
+      inp_bohong: "Menyerahkan Kebohongan",
+      flirt_vespera: "Membalas Tatapan Vespera",
+      saw_her_crack: "Melihat Celah di Balik Senyumnya",
+      proc_hapus: "Menghapus Catatan Kegagalan",
+      proc_verifikasi: "Memverifikasi Tanda Tangan",
+      proc_balik: "Membalikkan Nilai Ketakutan",
+      proc_kunci: "Mengunci Rasa Takut",
+      proc_lepas: "Melepaskan Kebohongan",
+      proc_yandere: "Menerima Kurungan Permanen",
+      proc_marriage: "Mengubah Kontrak Menjadi Janji"
+    };
+
+    const STAT_LABELS = {
+      kewarasan: "Kewarasan",
+      logika: "Logika",
+      obsesi_vespera: "Obsesi Vespera"
+    };
+
+    function loadRelics() {
+      try {
+        const raw = localStorage.getItem(RELICS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function unlockRelic(name) {
+      if (!name) return false;
+      const list = loadRelics();
+      if (!list.includes(name)) {
+        list.push(name);
+        try { localStorage.setItem(RELICS_KEY, JSON.stringify(list)); } catch (e) {}
+        return true;
+      }
+      return false;
+    }
+
+    function renderRelicVaultHtml() {
+      const unlocked = new Set(loadRelics());
+      let done = 0;
+      let cells = "";
+      RELIC_CATALOG.forEach(function (item, idx) {
+        const num = String(idx + 1).padStart(2, "0");
+        const isUnlocked = item.id && unlocked.has(item.id);
+        if (isUnlocked) done++;
+        const label = isUnlocked ? escapeHtml(item.id) : "[ &middot; ]";
+        const cls = isUnlocked ? "relic-slot unlocked" : "relic-slot";
+        const title = isUnlocked ? escapeHtml(item.desc) : "Slot relik #" + num + " (terkunci / sketsa)";
+        cells += '<div class="' + cls + '" title="' + title + '"><div class="relic-idx">' + num + '</div><div>' + label + '</div></div>';
+      });
+      return '<div class="relic-panel">'
+        + '<div class="relic-head">RELIK KONTRAK (' + done + '/' + MAX_RELICS + ') &mdash; <span class="dim">sketsa koleksi lintas-run</span></div>'
+        + '<div class="relic-grid">' + cells + '</div>'
+        + '</div>';
+    }
+
+    function makeBar(val, maxVal) {
+      const safe = Math.max(0, Math.min(maxVal, Number(val) || 0));
+      const filled = Math.round((safe / maxVal) * 10);
+      return "[" + "&#9608;".repeat(filled) + "&middot;".repeat(10 - filled) + "]";
+    }
+
+    function evaluateRun(st) {
+      const kew = Number((st.stats || {}).kewarasan) || 0;
+      const log = Number((st.stats || {}).logika) || 0;
+      const obs = Number((st.stats || {}).obsesi_vespera) || 0;
+      const flags = new Set(st.flags || []);
+      if (flags.has("proc_marriage")) {
+        return { rank: "S+", title: "Pasangan Kontrak", quote: '"Kamu satu-satunya yang membuatku lupa cara menutup pintu."' };
+      }
+      if (log >= 5 && kew >= 80) {
+        return { rank: "S", title: "Pengendali Kontrak", quote: '"Tajam sekali, Darling. Aku nyaris tidak percaya kamu membacaku seutuhnya."' };
+      }
+      if (obs >= 10) {
+        return { rank: "A", title: "Objek Obsesi", quote: '"Kamu membuatku ingin menyimpan setiap detikmu di dalam ingatanku."' };
+      }
+      if (kew >= 60) {
+        return { rank: "B", title: "Subjek Stabil", quote: '"Tenang dan terkendali... jarang ada yang bertahan seutuh itu."' };
+      }
+      return { rank: "C", title: "Input Rapuh", quote: '"Sayang sekali, kamu retak jauh lebih cepat daripada yang kuharapkan."' };
+    }
+
+    function renderDossierHtml(st, showRank) {
+      const s = st.stats || {};
+      const kew = Number(s.kewarasan) || 0;
+      const log = Number(s.logika) || 0;
+      const obs = Number(s.obsesi_vespera) || 0;
+      const flagText = (st.flags || []).length
+        ? st.flags.map(function (f) { return FLAG_LABELS[f] || f; }).join(" &middot; ")
+        : "Belum ada";
+      const itemText = (st.items || []).length
+        ? st.items.join(" &middot; ")
+        : "Belum ada";
+
+      let html = '<div class="dossier">';
+      if (showRank) {
+        const ev = evaluateRun(st);
+        html += '<div class="dossier-row" style="margin-bottom:6px;"><span class="amber bold">Rank ' + ev.rank + ' &mdash; ' + escapeHtml(ev.title) + '</span></div>';
+        html += '<div class="dim" style="font-style:italic;margin-bottom:8px;">' + escapeHtml(ev.quote) + '</div>';
+      }
+      html += '<div class="dossier-row"><span class="dossier-label">Kewarasan</span><span class="sage">' + makeBar(kew, 100) + ' ' + kew + '</span></div>';
+      html += '<div class="dossier-row"><span class="dossier-label">Logika</span><span class="cyan">' + makeBar(log, 6) + ' ' + log + '</span></div>';
+      html += '<div class="dossier-row"><span class="dossier-label">Obsesi Vespera</span><span class="crimson">' + makeBar(obs, 16) + ' ' + obs + '</span></div>';
+      html += '<div class="dossier-row" style="margin-top:6px;"><span class="dossier-label">Jejak Keputusan</span><span>' + flagText + '</span></div>';
+      html += '<div class="dossier-row"><span class="dossier-label">Relik Dibawa</span><span class="amber">' + escapeHtml(itemText).replace(/&amp;middot;/g, "&middot;") + '</span></div>';
+      html += '</div>';
+      return html;
+    }
+
+    function checkStatRequirement(choice, stats) {
+      const req = choice.requiresStat;
+      if (!req) return { ok: true, text: "" };
+      const keys = Object.keys(req);
+      const missing = [];
+      keys.forEach(function (k) {
+        const have = Number((stats || {})[k]) || 0;
+        if (have < req[k]) {
+          missing.push((STAT_LABELS[k] || k) + " >= " + req[k]);
+        }
+      });
+      return { ok: missing.length === 0, text: missing.join(", ") };
+    }
+
     function loadProgress() {
       try {
         const raw = localStorage.getItem(PROGRESS_KEY);
@@ -853,6 +1064,7 @@
       document.getElementById("confirm-reset").addEventListener("click", function () {
         try {
           localStorage.removeItem(PROGRESS_KEY);
+          localStorage.removeItem(RELICS_KEY);
           for (let s = 1; s <= MAX_SLOTS; s++) localStorage.removeItem(SLOT_PREFIX + s);
         } catch (e) {}
         clearOverlay();
@@ -969,10 +1181,8 @@
       if (!state) return;
       overlay.innerHTML =
         '<div class="modal">' +
-          '<div class="bold">INFO STATUS</div>' +
-          '<div class="dim">Stats : ' + escapeHtml(JSON.stringify(state.stats)) + '</div>' +
-          '<div class="dim">Flags : ' + escapeHtml(JSON.stringify(state.flags)) + '</div>' +
-          '<div class="dim">Items : ' + escapeHtml(JSON.stringify(state.items)) + '</div>' +
+          '<div class="bold">DOSSIER STATUS</div>' +
+          renderDossierHtml(state, false) +
           '<div class="choices"><button class="choice-btn" id="close-ov"><span class="choice-num">x.</span><span class="dim">Tutup</span></button></div>' +
         '</div>';
       document.getElementById("close-ov").addEventListener("click", clearOverlay);
@@ -1088,7 +1298,10 @@
       });
       if (chosen.setFlag && !state.flags.includes(chosen.setFlag)) state.flags.push(chosen.setFlag);
       if (chosen.unsetFlag) state.flags = state.flags.filter(function (f) { return f !== chosen.unsetFlag; });
-      if (chosen.addItem && !state.items.includes(chosen.addItem)) state.items.push(chosen.addItem);
+      if (chosen.addItem) {
+        if (!state.items.includes(chosen.addItem)) state.items.push(chosen.addItem);
+        if (unlockRelic(chosen.addItem)) showToast(">> Relik baru dibuka: " + chosen.addItem, "amber");
+      }
       if (chosen.removeItem) state.items = state.items.filter(function (it) { return it !== chosen.removeItem; });
       state.node_id = chosen.next;
       clearOverlay();
@@ -1150,9 +1363,7 @@
             '<div class="end-box">' +
               '<div class="crimson bold">TAMAT &mdash; ' + escapeHtml(node.ending) + badge + '</div>' +
               '<div class="dim">Progres Ending : ' + escapeHtml(ratio) + '</div>' +
-              '<div class="dim">Stats          : ' + escapeHtml(JSON.stringify(state.stats)) + '</div>' +
-              '<div class="dim">Flags          : ' + escapeHtml(JSON.stringify(state.flags)) + '</div>' +
-              '<div class="dim">Items          : ' + escapeHtml(JSON.stringify(state.items)) + '</div>' +
+              renderDossierHtml(state, true) +
             '</div>' +
             '<div class="choices">' +
               '<button class="choice-btn" id="end-restart"><span class="choice-num">1.</span><span>Main Lagi (dari awal)</span></button>' +
@@ -1189,14 +1400,20 @@
         currentChoices = visible;
         let chHtml = '<div class="choices">';
         visible.forEach(function (c, idx) {
-          const cls = c.secretChoice ? "choice-btn secret" : "choice-btn";
-          chHtml += '<button class="' + cls + '" data-idx="' + idx + '"><span class="choice-num">' + (idx + 1) + '.</span><span class="choice-txt">' + escapeHtml(c.label) + '</span></button>';
+          const check = checkStatRequirement(c, state.stats);
+          if (!check.ok) {
+            chHtml += '<button class="choice-btn locked" disabled><span class="choice-num">' + (idx + 1) + '.</span><span class="choice-txt">' + escapeHtml(c.label) + ' [Terkunci: ' + escapeHtml(check.text) + ']</span></button>';
+          } else {
+            const cls = c.secretChoice ? "choice-btn secret" : "choice-btn";
+            chHtml += '<button class="' + cls + '" data-idx="' + idx + '"><span class="choice-num">' + (idx + 1) + '.</span><span class="choice-txt">' + escapeHtml(c.label) + '</span></button>';
+          }
         });
         chHtml += '</div>';
         afterBox.innerHTML = chHtml;
         afterBox.querySelectorAll("[data-idx]").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            pickChoice(visible[Number(btn.getAttribute("data-idx"))]);
+            const c = visible[Number(btn.getAttribute("data-idx"))];
+            if (checkStatRequirement(c, state.stats).ok) pickChoice(c);
           });
         });
       });
