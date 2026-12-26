@@ -264,11 +264,11 @@
 
         const rainFilter = audioCtx.createBiquadFilter();
         rainFilter.type = "bandpass";
-        rainFilter.frequency.value = 650;
-        rainFilter.Q.value = 0.45;
+        rainFilter.frequency.value = 950;
+        rainFilter.Q.value = 0.35;
 
         const rainGain = audioCtx.createGain();
-        rainGain.gain.value = 0.18;
+        rainGain.gain.value = 0.42;
 
         rainSrc.connect(rainFilter);
         rainFilter.connect(rainGain);
@@ -280,15 +280,15 @@
         const drone2 = audioCtx.createOscillator();
         drone1.type = "sine";
         drone2.type = "triangle";
-        drone1.frequency.value = 55;
-        drone2.frequency.value = 82.4;
+        drone1.frequency.value = 110;
+        drone2.frequency.value = 164.8;
 
         const droneFilter = audioCtx.createBiquadFilter();
         droneFilter.type = "lowpass";
-        droneFilter.frequency.value = 180;
+        droneFilter.frequency.value = 420;
 
         const droneGain = audioCtx.createGain();
-        droneGain.gain.value = 0.09;
+        droneGain.gain.value = 0.16;
 
         const lfo = audioCtx.createOscillator();
         const lfoGain = audioCtx.createGain();
@@ -308,7 +308,7 @@
 
         audioStarted = true;
         if (audioEnabled) {
-          masterGain.gain.exponentialRampToValueAtTime(0.42, audioCtx.currentTime + 1.8);
+          masterGain.gain.exponentialRampToValueAtTime(0.78, audioCtx.currentTime + 1.2);
         }
         updateAudioBtn();
       } catch (e) {}
@@ -323,7 +323,7 @@
         masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
         if (audioEnabled) {
           if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
-          masterGain.gain.exponentialRampToValueAtTime(0.42, now + 0.6);
+          masterGain.gain.exponentialRampToValueAtTime(0.78, now + 0.4);
         } else {
           masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
         }
@@ -344,8 +344,8 @@
         osc.type = "triangle";
         osc.frequency.value = 420 + Math.random() * 90;
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.028, now + 0.004);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
+        g.gain.linearRampToValueAtTime(0.09, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
         osc.connect(g);
         g.connect(masterGain);
         osc.start(now);
@@ -364,7 +364,7 @@
           osc.type = "sine";
           osc.frequency.value = f;
           g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.07, now + 0.25);
+          g.gain.linearRampToValueAtTime(0.18, now + 0.25);
           g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
           osc.connect(g);
           g.connect(masterGain);
