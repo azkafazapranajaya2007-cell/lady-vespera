@@ -277,6 +277,27 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+    .relic-slot svg {
+      width: 34px;
+      height: 34px;
+      margin: 2px auto 4px;
+      display: block;
+    }
+    .relic-slot.unlocked {
+      cursor: pointer;
+    }
+    .relic-slot.unlocked:hover {
+      background: rgba(215, 175, 135, 0.16);
+    }
+    .relic-preview-art {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+    }
+    .relic-preview-art svg {
+      width: 112px;
+      height: 112px;
+    }
   </style>
 </head>
 <body>
@@ -570,23 +591,27 @@
       const arts = {
         bad_end_defy: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
           + '<defs>'
-          + '<radialGradient id="gDefy" cx="50%" cy="48%" r="55%"><stop offset="0%" stop-color="#d75f5f" stop-opacity="0.28"/><stop offset="65%" stop-color="#1a0909" stop-opacity="0.7"/><stop offset="100%" stop-color="#080404"/></radialGradient>'
-          + '<linearGradient id="penDefy" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#808080"/><stop offset="50%" stop-color="#f5f5f5"/><stop offset="100%" stop-color="#a8a8a8"/></linearGradient>'
+          + '<radialGradient id="gDefy" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="#9e2a2b" stop-opacity="0.34"/><stop offset="58%" stop-color="#140708" stop-opacity="0.88"/><stop offset="100%" stop-color="#050304"/></radialGradient>'
+          + '<radialGradient id="gInk" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#d75f5f" stop-opacity="0.85"/><stop offset="65%" stop-color="#7a1c1d" stop-opacity="0.55"/><stop offset="100%" stop-color="#7a1c1d" stop-opacity="0"/></radialGradient>'
           + '</defs>'
           + '<rect width="420" height="150" fill="url(#gDefy)"/>'
-          + '<g stroke="#2a1616" stroke-width="1.2" opacity="0.65"><rect x="148" y="10" width="124" height="90" fill="#120909"/><line x1="210" y1="10" x2="210" y2="100"/><line x1="148" y1="54" x2="272" y2="54"/></g>'
-          + '<g stroke="#e5e5e5" stroke-opacity="0.16" stroke-width="1"><line x1="165" y1="18" x2="160" y2="48"/><line x1="190" y1="24" x2="184" y2="62"/><line x1="235" y1="16" x2="229" y2="52"/><line x1="258" y1="30" x2="251" y2="78"/></g>'
-          + '<line x1="0" y1="104" x2="420" y2="104" stroke="#3a2020" stroke-width="2"/>'
-          + '<polygon points="0,104 420,104 420,150 0,150" fill="#0d0707"/>'
-          + '<path d="M52 126 L368 24" stroke="#d75f5f" stroke-width="1.6" stroke-opacity="0.85"/>'
-          + '<path d="M52 126 L368 24" stroke="#d75f5f" stroke-width="6" stroke-opacity="0.12"/>'
-          + '<g transform="translate(210,101) rotate(-3)">'
-          + '<rect x="-95" y="-3.5" width="155" height="7" rx="3" fill="url(#penDefy)"/>'
-          + '<polygon points="60,-3.5 92,0 60,3.5" fill="#f5f5f5"/>'
-          + '<circle cx="68" cy="0" r="1.6" fill="#0c0c0c"/>'
-          + '<rect x="-102" y="-4" width="12" height="8" rx="1.5" fill="#d7af87"/>'
+          + '<path d="M164,104 L164,44 A46,34 0 0 1 256,44 L256,104 Z" fill="#0d0607" stroke="#3c1b1e" stroke-width="1.6"/>'
+          + '<line x1="210" y1="10" x2="210" y2="104" stroke="#3c1b1e" stroke-width="1.3"/>'
+          + '<line x1="164" y1="58" x2="256" y2="58" stroke="#3c1b1e" stroke-width="1.2"/>'
+          + '<g stroke="#e5e5e5" stroke-opacity="0.18" stroke-width="1"><line x1="180" y1="24" x2="175" y2="52"/><line x1="196" y1="36" x2="192" y2="70"/><line x1="226" y1="20" x2="221" y2="54"/><line x1="242" y1="42" x2="236" y2="82"/></g>'
+          + '<polygon points="0,104 420,104 420,150 0,150" fill="#090405"/>'
+          + '<line x1="0" y1="104" x2="420" y2="104" stroke="#472225" stroke-width="1.5"/>'
+          + '<polygon points="154,114 266,114 282,138 138,138" fill="#171213" stroke="#574a4b" stroke-width="1"/>'
+          + '<ellipse cx="204" cy="126" rx="26" ry="7" fill="url(#gInk)"/>'
+          + '<circle cx="192" cy="128" r="2.2" fill="#d75f5f" fill-opacity="0.7"/>'
+          + '<circle cx="222" cy="122" r="1.5" fill="#d75f5f" fill-opacity="0.6"/>'
+          + '<g transform="translate(232,122) rotate(-66)">'
+          + '<path d="M0,-28 L9,-6 L6,6 L-6,6 L-9,-6 Z" fill="#f0f0f0"/>'
+          + '<line x1="0" y1="-28" x2="0" y2="-6" stroke="#110809" stroke-width="1.8"/>'
+          + '<circle cx="0" cy="-4" r="2.3" fill="#d75f5f"/>'
+          + '<rect x="-7" y="6" width="14" height="5" rx="1" fill="#d7af87"/>'
           + '</g>'
-          + '<ellipse cx="210" cy="112" rx="108" ry="6" fill="#000" fill-opacity="0.6"/>'
+          + '<path d="M168,123 Q210,130 250,124" fill="none" stroke="#d75f5f" stroke-width="1.4" stroke-opacity="0.8"/>'
           + '</svg>',
 
         bad_end_collapse: '<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">'
@@ -841,6 +866,45 @@
       return false;
     }
 
+        function getRelicIconSvg(id) {
+      const icons = {
+        "Segel Nama": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs><radialGradient id="rSeal" cx="45%" cy="40%" r="55%"><stop offset="0%" stop-color="#d75f5f"/><stop offset="100%" stop-color="#6b1d22"/></radialGradient></defs>'
+          + '<circle cx="32" cy="32" r="25" fill="url(#rSeal)" stroke="#d7af87" stroke-width="1.6"/>'
+          + '<circle cx="32" cy="32" r="19" fill="none" stroke="#f5e3c3" stroke-opacity="0.45" stroke-width="1"/>'
+          + '<path d="M22 23 L32 43 L42 23" fill="none" stroke="#f5f5f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+          + '<circle cx="32" cy="19" r="2" fill="#f5e3c3"/>'
+          + '</svg>',
+        "Keping Takut": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs><linearGradient id="rFear" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e5f2f2"/><stop offset="55%" stop-color="#87afaf"/><stop offset="100%" stop-color="#1e3538"/></linearGradient></defs>'
+          + '<polygon points="32,6 48,26 40,58 24,58 16,26" fill="url(#rFear)" stroke="#f5f5f5" stroke-opacity="0.7" stroke-width="1.2"/>'
+          + '<polyline points="32,6 28,32 40,58" fill="none" stroke="#0c0c0c" stroke-opacity="0.35" stroke-width="1.4"/>'
+          + '<line x1="16" y1="26" x2="28" y2="32" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.1"/>'
+          + '</svg>',
+        "Tanda Kebohongan": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<defs><linearGradient id="rLie" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f5e3c3"/><stop offset="100%" stop-color="#8f5d38"/></linearGradient></defs>'
+          + '<path d="M16 14 Q32 8 48 14 L46 38 Q32 56 18 38 Z" fill="url(#rLie)" fill-opacity="0.88" stroke="#d75f5f" stroke-width="1.5"/>'
+          + '<path d="M22 28 Q26 24 30 28" fill="none" stroke="#0c0c0c" stroke-width="2" stroke-linecap="round"/>'
+          + '<path d="M34 28 Q38 24 42 28" fill="none" stroke="#0c0c0c" stroke-width="2" stroke-linecap="round"/>'
+          + '<polyline points="34,12 29,34 35,51" fill="none" stroke="#d75f5f" stroke-width="1.8"/>'
+          + '</svg>'
+      };
+      return icons[id] || '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="16" width="32" height="32" rx="4" fill="none" stroke="#383838" stroke-dasharray="4 4" stroke-width="1.5"/><circle cx="32" cy="32" r="3" fill="#484848"/></svg>';
+    }
+
+    function openRelicPreview(relicId) {
+      const item = RELIC_CATALOG.find(function (r) { return r.id === relicId; });
+      if (!item) return;
+      overlay.innerHTML =
+        '<div class="modal">' +
+          '<div class="bold amber">' + escapeHtml(item.id) + '</div>' +
+          '<div class="relic-preview-art">' + getRelicIconSvg(item.id) + '</div>' +
+          '<div class="dim" style="text-align:center;">' + escapeHtml(item.desc) + '</div>' +
+          '<div class="choices"><button class="choice-btn" id="close-ov"><span class="choice-num">x.</span><span class="dim">Tutup</span></button></div>' +
+        '</div>';
+      document.getElementById("close-ov").addEventListener("click", clearOverlay);
+    }
+
     function renderRelicVaultHtml() {
       const unlocked = new Set(loadRelics());
       let done = 0;
@@ -851,11 +915,12 @@
         if (isUnlocked) done++;
         const label = isUnlocked ? escapeHtml(item.id) : "[ &middot; ]";
         const cls = isUnlocked ? "relic-slot unlocked" : "relic-slot";
-        const title = isUnlocked ? escapeHtml(item.desc) : "Slot relik #" + num + " (terkunci / sketsa)";
-        cells += '<div class="' + cls + '" title="' + title + '"><div class="relic-idx">' + num + '</div><div>' + label + '</div></div>';
+        const dataAttr = isUnlocked ? ' data-relic="' + escapeHtml(item.id) + '"' : "";
+        const icon = isUnlocked ? getRelicIconSvg(item.id) : getRelicIconSvg(null);
+        cells += '<div class="' + cls + '"' + dataAttr + '><div class="relic-idx">' + num + '</div>' + icon + '<div>' + label + '</div></div>';
       });
       return '<div class="relic-panel">'
-        + '<div class="relic-head">RELIK KONTRAK (' + done + '/' + MAX_RELICS + ') &mdash; <span class="dim">sketsa koleksi lintas-run</span></div>'
+        + '<div class="relic-head">RELIK KONTRAK (' + done + '/' + MAX_RELICS + ') &mdash; <span class="dim">klik relik terbuka untuk detail</span></div>'
         + '<div class="relic-grid">' + cells + '</div>'
         + '</div>';
     }
@@ -1039,6 +1104,12 @@
           '<button class="choice-btn" data-act="reset"><span class="choice-num">4.</span><span class="dim">Reset Progres</span></button>' +
         '</div>' +
         '<div class="tip">Tip: tekan Space / Enter atau ketuk layar untuk skip teks. Audio ambient hujan otomatis aktif (tekan a untuk mute).</div>';
+
+      screen.querySelectorAll("[data-relic]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          openRelicPreview(el.getAttribute("data-relic"));
+        });
+      });
 
       screen.querySelectorAll("[data-act]").forEach(function (btn) {
         btn.addEventListener("click", function () {
