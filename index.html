@@ -251,8 +251,7 @@
     let fastMode = false;
     let state = null;
     let currentChoices = [];
-    let viewMode = "menu";
-      setMood("base"); // menu | play | gallery | ending
+    let viewMode = "menu"; // menu | play | gallery | ending
     let typing = false;
     let skipTyping = null;
     let toastTimer = null;
@@ -625,6 +624,7 @@
 
     function renderMenu() {
       viewMode = "menu";
+      setMood("base");
       topbar.style.display = "none";
       clearOverlay();
       currentChoices = [];
