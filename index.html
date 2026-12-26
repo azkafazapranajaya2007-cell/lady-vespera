@@ -751,7 +751,13 @@
       currentChoices = [];
       const chapter = node.chapter || "";
       const speaker = node.speaker || "";
-      const text = node.text || "";
+      let text = node.text || "";
+      if (node.id === storyData.startNode && Array.isArray(storyData.startVariants)) {
+        const unlockedNow = new Set(loadProgress().unlocked_endings);
+        const mainDoneNow = mainEnds.filter(function (e) { return unlockedNow.has(e); }).length;
+        const matched = storyData.startVariants.find(function (v) { return mainDoneNow >= v.minUnlocked; });
+        if (matched && matched.text) text = matched.text;
+      }
 
       if (!state.history.length || state.history[state.history.length - 1].id !== node.id) {
         state.history.push({

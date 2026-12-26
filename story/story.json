@@ -235,7 +235,7 @@
         },
         {
           "label": "Memintanya menyimpan namaku selamanya, tanpa harus melepaskanku pergi.",
-          "next": "out_yandere_lock",
+          "next": "trans_yandere",
           "deltaStats": {
             "kewarasan": -15,
             "obsesi_vespera": 6
@@ -245,7 +245,7 @@
         },
         {
           "label": "Menarik lembar kontrak itu, mencoret kata 'penguji', dan melamarnya sebagai pasangan seumur hidup.",
-          "next": "out_marriage",
+          "next": "trans_marriage",
           "deltaStats": {
             "kewarasan": 15,
             "obsesi_vespera": 10
@@ -282,7 +282,7 @@
         },
         {
           "label": "Menyerahkan sisa rasa takutku sepenuhnya dan memintanya menjagaku di ruangan ini.",
-          "next": "out_yandere_lock",
+          "next": "trans_yandere",
           "deltaStats": {
             "kewarasan": -15,
             "obsesi_vespera": 6
@@ -292,7 +292,7 @@
         },
         {
           "label": "Menarik lembar kontrak itu, mencoret kata 'penguji', dan melamarnya sebagai pasangan seumur hidup.",
-          "next": "out_marriage",
+          "next": "trans_marriage",
           "deltaStats": {
             "kewarasan": 15,
             "obsesi_vespera": 10
@@ -330,7 +330,7 @@
         },
         {
           "label": "Mengakui bahwa aku tidak ingin lagi berpura-pura kuat di luar sana.",
-          "next": "out_yandere_lock",
+          "next": "trans_yandere",
           "deltaStats": {
             "kewarasan": -15,
             "obsesi_vespera": 6
@@ -340,7 +340,7 @@
         },
         {
           "label": "Menarik lembar kontrak itu, mencoret kata 'penguji', dan melamarnya sebagai pasangan seumur hidup.",
-          "next": "out_marriage",
+          "next": "trans_marriage",
           "deltaStats": {
             "kewarasan": 15,
             "obsesi_vespera": 10
@@ -410,8 +410,12 @@
       "chapter": "Bab V · Tahap OUTPUT (Obsesi)",
       "speaker": "VESPERA",
       "text": "Alih-alih membuka pintu, Vespera melipat lembar kontrak itu dengan sangat rapi, memasukkannya ke dalam saku jasnya, lalu mengunci dua selot perak di dinding belakangmu. Ia tertawa kecil penuh kebahagiaan yang berbahaya dan langsung memelukmu erat dari belakang meja. \"Akhirnya kamu mengatakannya sendiri, Darling,\" bisiknya di dekat telingamu, suaranya begitu manis sekaligus obsesif. \"Aku sudah berusaha bersikap baik dan membebaskan semua input sebelumnya... tapi untukmu, aku tidak sanggup. Kamu terlalu berharga untuk dikembalikan ke dunia yang tidak tahu cara menjagamu. Mulai malam ini, kamu milikku sepenuhnya.\"",
-      "ending": "YANDERE END — Kontrak Permanen",
-      "choices": []
+      "choices": [
+        {
+          "label": "Biarkan pintu itu tetap terkunci — lanjut ke epilog.",
+          "next": "epilogue_yandere"
+        }
+      ]
     },
     {
       "id": "out_twist_mirror",
@@ -443,8 +447,86 @@
       "chapter": "Bab V · Tahap OUTPUT (Vow)",
       "speaker": "VESPERA",
       "text": "Untuk pertama kalinya sejak kamu menginjakkan kaki di ruangan ini, Vespera benar-benar terdiam. Pena perak di jemarinya bergetar halus—bukan karena marah atau terancam, melainkan karena seseorang baru saja melucuti seluruh skrip dinginnya hanya dengan satu kalimat. Senyum tipisnya yang biasanya penuh kendali perlahan memudar, berganti dengan rona lembut dan tatapan yang begitu rapuh sekaligus tulus. \"Kamu... serius, Darling?\" bisiknya pelan, nyaris tidak percaya. Ia berdiri, berjalan memutari meja bukan untuk mengunci pintu di belakangmu, melainkan untuk berhenti tepat di samping kursimu. Perlahan ia meraih tanganmu, mengecup punggung tanganmu dengan penuh hormat dan pemujaan, lalu menggambar lingkaran perak kecil di jari manismu dengan ujung penanya. \"Jika ini adalah kontrak yang kamu pilih sendiri... maka aku bersumpah tidak akan pernah membiarkanmu menyesalinya. Tidak akan ada lagi pintu terkunci atau ancaman di antara kita. Hanya aku, kamu, dan selamanya.\"",
+      "choices": [
+        {
+          "label": "Tetap genggam tangannya saat pagi tiba — lanjut ke epilog.",
+          "next": "epilogue_marriage"
+        }
+      ]
+    },
+    {
+      "id": "trans_yandere",
+      "chapter": "Bab IV.5 · Sebelum OUTPUT",
+      "speaker": "VESPERA",
+      "text": "Hening sejenak menggantung di antara kalian. Untuk pertama kalinya, bunyi hujan di luar terdengar jauh lebih pelan daripada detak jantungmu sendiri. Vespera meletakkan pena perak di atas kertas, lalu berjalan memutari meja dengan langkah tanpa suara. Ia berdiri tepat di samping kursimu dan mencondongkan wajahnya hingga kamu bisa merasakan dinginnya udara di antara kalian berubah hangat. \"Kamu yakin tidak ingin meminta pintu keluar, Darling?\" bisiknya, nyaris memohon sekaligus mengancam dengan sangat lembut. \"Sekali aku menutup kontrak ini dengan cara itu... aku tidak akan pernah membiarkanmu pergi lagi.\"",
+      "choices": [
+        {
+          "label": "Tidak memalingkan wajah dan mengangguk pelan: aku tidak berniat pergi.",
+          "next": "out_yandere_lock",
+          "deltaStats": {
+            "obsesi_vespera": 4,
+            "kewarasan": -5
+          }
+        },
+        {
+          "label": "Menarik lembut ujung jasnya agar ia tetap di dekatku.",
+          "next": "out_yandere_lock",
+          "deltaStats": {
+            "obsesi_vespera": 6,
+            "kewarasan": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "trans_marriage",
+      "chapter": "Bab IV.5 · Sebelum OUTPUT",
+      "speaker": "VESPERA",
+      "text": "Kalimatmu menggantung di udara seperti kaca tipis yang akhirnya disentuh. Vespera menatap kertas kontrak di depannya—lalu menatap tanganmu yang masih tenang di atas meja. Biasanya dialah yang mengendalikan setiap jeda, setiap tatapan, setiap ketakutan. Namun detik ini, bahkan ujung jarinya yang selalu mantap saat memutar pena perak itu ikut berhenti. \"Jangan bercanda denganku soal hal seperti ini, Darling,\" suaranya jauh lebih pelan dari biasanya, nyaris rapuh. \"Kamu tahu siapa aku. Kamu tahu apa yang sudah kulakukan sebelum kamu duduk di sini. Apa kamu benar-benar ingin mengikat sisa waktumu denganku?\"",
+      "choices": [
+        {
+          "label": "Menjawab mantap: ya. Aku tidak sedang bercanda, dan aku memilihmu dengan sadar.",
+          "next": "out_marriage",
+          "deltaStats": {
+            "kewarasan": 5,
+            "obsesi_vespera": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "epilogue_yandere",
+      "chapter": "Epilog · Malam Tanpa Pintu",
+      "speaker": "VESPERA",
+      "text": "Tidak ada lagi hitungan waktu di ruangan itu—hanya cahaya lampu meja yang hangat, suara hujan yang tak pernah berhenti, dan dua cangkir teh yang selalu diseduh ulang sebelum sempat dingin. Vespera duduk di sandaran tangan kursimu, merapikan rambutmu dengan telaten sambil bersenandung pelan. \"Selamat malam lagi, Darling,\" bisiknya sebelum mengecup lembut pelipismu. \"Tidak ada yang perlu kamu khawatirkan di luar sana lagi. Semua kebisingan, semua kekecewaan... sudah kutinggalkan di balik pintu. Cukup lihat aku saja.\"",
+      "ending": "YANDERE END — Kontrak Permanen",
+      "choices": []
+    },
+    {
+      "id": "epilogue_marriage",
+      "chapter": "Epilog · Pagi Pertama di Luar Kontrak",
+      "speaker": "VESPERA",
+      "text": "Pintu kayu itu benar-benar terbuka saat pagi tiba—dan untuk pertama kalinya, Vespera ikut melangkah keluar bersamamu. Tidak ada lagi aroma hujan tajam atau ketegangan di sudut ruangan. Sinar matahari pagi memantul lembut di lingkaran perak tipis yang masih tergambar di jari manismu. Ia menoleh, tersenyum dengan hangat yang tidak lagi menyisakan kegilaan gelap—hanya sisa obsesi kecil yang jujur dan manis. \"Aku tidak pernah menyangka penguji sepertiku bisa ikut dibebaskan,\" katanya sambil menyelipkan jemarinya di antara jemarimu. \"Terima kasih sudah memilihku dengan sadar, Darling. Mulai hari ini... biarkan aku menjagamu tanpa perlu mengunci pintu lagi.\"",
       "ending": "TRUE MARRIAGE END — Kontrak Seumur Hidup",
       "choices": []
+    }
+  ],
+  "startVariants": [
+    {
+      "minUnlocked": 10,
+      "text": "Hujan masih membasahi kaca, namun malam ini Vespera tidak lagi memutar pena peraknya. Ia hanya menatapmu dalam diam yang begitu intim dan sunyi—seolah sudah hafal setiap tarikan napasmu. \"Sepuluh akhir sudah kita lewati bersama, Darling,\" bisiknya pelan. \"Aku tidak tahu apakah aku harus tersenyum atau takut melihat betapa kerasnya kamu ingin mengerti seluruh isi kepalaku. Jadi katakan... malam ini kamu ingin mengulang skrip lama, atau akhirnya berhenti berpura-pura tidak tahu?\""
+    },
+    {
+      "minUnlocked": 7,
+      "text": "Sebelum kamu sempat menyentuh sandaran kursi, Vespera sudah tersenyum tipis—bukan senyum dingin seorang pembunuh asing, melainkan tatapan lelah seseorang yang mulai jatuh terlalu dalam. \"Berapa kali lagi kamu ingin kembali ke meja ini, Darling?\" ucapnya lirih sambil mengetukkan ujung pena perak sekali. \"Setiap kali kamu memilih ulang, aku selalu merasa seolah ada yang hilang setiap kali pintu tertutup. Baiklah... aku akan tetap mengikuti aturannya. Pilihlah.\""
+    },
+    {
+      "minUnlocked": 4,
+      "text": "Pena perak di antara jemari Vespera melambat begitu ia melihatmu melangkah masuk. Tatapannya menyipit sepersekian detik, penuh rasa curiga yang entah kenapa terdengar lembut. \"Aneh sekali,\" gumamnya pelan. \"Aku merasa... kamu sudah pernah duduk di hadapanku sebelumnya, bukan, Darling? Tidak peduli berapa kali ingatan sistem ini dihapus, caramu menatapku tetap sama. Mari kita mulai lagi—ikuti permainanku, atau aku akhiri sekarang.\""
+    },
+    {
+      "minUnlocked": 1,
+      "text": "Ruangan ini masih sunyi, dengan aroma hujan yang menusuk kulit. Di seberang meja, Vespera bersandar tenang sambil memutar pena perak di antara jemarinya. Namun kali ini ada sedikit jeda sebelum ia bicara—seperti seseorang yang nyaris mengenali wajahmu. \"Selamat malam,\" ucapnya pelan. \"Entah kenapa aku merasa pertemuan ini tidak benar-benar baru. Pilihannya tetap sederhana: ikutlah bermain denganku hingga tahap akhir, atau aku akhiri keberadaanmu di sini sekarang.\""
     }
   ]
 }
