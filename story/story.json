@@ -509,6 +509,15 @@
       "text": "Pintu kayu itu benar-benar terbuka saat pagi tiba—dan untuk pertama kalinya, Vespera ikut melangkah keluar bersamamu. Tidak ada lagi aroma hujan tajam atau ketegangan di sudut ruangan. Sinar matahari pagi memantul lembut di lingkaran perak tipis yang masih tergambar di jari manismu. Ia menoleh, tersenyum dengan hangat yang tidak lagi menyisakan kegilaan gelap—hanya sisa obsesi kecil yang jujur dan manis. \"Aku tidak pernah menyangka penguji sepertiku bisa ikut dibebaskan,\" katanya sambil menyelipkan jemarinya di antara jemarimu. \"Terima kasih sudah memilihku dengan sadar, Darling. Mulai hari ini... biarkan aku menjagamu tanpa perlu mengunci pintu lagi.\"",
       "ending": "TRUE MARRIAGE END — Kontrak Seumur Hidup",
       "choices": []
+    },
+    {
+      "id": "bts_curtain_call",
+      "chapter": "Scene Tambahan · Di Balik Kamera",
+      "speaker": "VESPERA & CREW",
+      "secret": true,
+      "text": "\"CUT! Oke, semuanya—bungkus!\" Lampu studio di atas meja kayu mendadak menyala hangat, menghilangkan seluruh suasana mencekam dalam sekejap. Bunyi hujan buatan berhenti diputar, dan Vespera langsung menghela napas panjang sambil menjatuhkan pena properti ke atas naskah. \"Hufft... akhirnya selesai juga take kedua belas!\" ia tertawa ringan sambil melambai ke arahmu. \"Maaf ya, Darling—eh, maksudku, terima kasih sudah ikut main sampai akhir. Jujur, menahan ekspresi dingin dan kalimat obsesif tanpa tertawa selama itu lumayan susah juga.\" Di sampingnya, sang pemeran utama ikut mengangkat cangkir kopi hangat sambil tersenyum santai ke arah kamera. \"Dan untukmu yang benar-benar berhasil membuka seluruh jalur hingga ke sini... terima kasih banyak sudah meluangkan waktu untuk memainkan Lady Vespera,\" tulis Azka Faza Pranajaya di baris terakhir naskah. \"Proyek ini berawal dari eksperimen kecil berbasis teks di terminal—dan dukungan serta reaksimu-lah yang membuatnya terasa hidup. Sampai jumpa di cerita berikutnya!\"",
+      "ending": "CURTAIN CALL — Di Balik Kamera",
+      "choices": []
     }
   ],
   "startVariants": [
