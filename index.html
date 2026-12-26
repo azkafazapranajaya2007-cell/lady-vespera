@@ -696,6 +696,17 @@
         else if (k === "n" || k === "escape") clearOverlay();
         return;
       }
+      if (overlay.innerHTML.trim() !== "") {
+        if (k === "x" || k === "escape") {
+          clearOverlay();
+        } else if (k === "1" || k === "2" || k === "3") {
+          const saveBtn = overlay.querySelector('[data-save="' + k + '"]');
+          const loadBtn = overlay.querySelector('[data-load="' + k + '"]');
+          if (saveBtn) saveBtn.click();
+          else if (loadBtn) loadBtn.click();
+        }
+        return;
+      }
       if (viewMode === "menu") {
         if (k === "1") startGame(freshState());
         else if (k === "2") openLoadPanel(true);
