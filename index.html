@@ -534,8 +534,7 @@
 
     function playTick(ch) {
       if (!audioEnabled || !audioRunning || !audioCtx || audioCtx.state !== "running") return;
-      if (ch === " " || ch === "
-" || ch === "	") return;
+      if (ch === " " || ch === "\n" || ch === "\t") return;
       tickCounter++;
       if (tickCounter % 4 !== 0) return;
       try {
