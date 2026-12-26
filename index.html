@@ -298,6 +298,93 @@
       width: 112px;
       height: 112px;
     }
+    .merge-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 9px 12px;
+      background: rgba(215, 95, 95, 0.1);
+      border: 1px solid var(--crimson);
+      color: var(--crimson);
+      font-family: inherit;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .merge-btn:hover {
+      background: rgba(215, 95, 95, 0.22);
+    }
+    .ritual-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: #040203;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      opacity: 0;
+      animation: ritualFadeIn 0.8s ease forwards;
+    }
+    @keyframes ritualFadeIn {
+      to { opacity: 1; }
+    }
+    .ritual-ring {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(215, 95, 95, 0.45);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ritual-core {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 24px rgba(215, 95, 95, 0.8);
+      transform: scale(0.4);
+      opacity: 0.3;
+      transition: transform 2.2s ease, opacity 2.2s ease;
+    }
+    .ritual-ring.converge .ritual-core {
+      transform: scale(2.8);
+      opacity: 1;
+    }
+    .ritual-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 2.2s ease;
+    }
+    .ritual-ring.converge .ritual-dot {
+      transform: translate(0, 0) scale(0.2) !important;
+      opacity: 0;
+    }
+    .ritual-line {
+      min-height: 24px;
+      font-size: 14px;
+      color: var(--text);
+      margin: 4px 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .ritual-line.show { opacity: 1; }
+    .ritual-line.final {
+      color: var(--crimson);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -928,14 +1015,31 @@
       { id: "Segel Nama", desc: "Tinta perak berisi namamu yang dihafal Vespera." },
       { id: "Keping Takut", desc: "Serpihan rasa takut yang kamu percayakan di tangannya." },
       { id: "Tanda Kebohongan", desc: "Sisa kalimat 'aku baik-baik saja' yang akhirnya terbuka." },
-      { id: null, desc: "Slot sketsa #04 (belum terisi)" },
-      { id: null, desc: "Slot sketsa #05 (belum terisi)" },
-      { id: null, desc: "Slot sketsa #06 (belum terisi)" },
-      { id: null, desc: "Slot sketsa #07 (belum terisi)" },
-      { id: null, desc: "Slot sketsa #08 (belum terisi)" },
-      { id: null, desc: "Slot sketsa #09 (belum terisi)" },
-      { id: null, desc: "Slot sketsa #10 (belum terisi)" }
+      { id: "Pena Patah", desc: "Sisa ketukan dingin saat kamu menolak permainannya." },
+      { id: "Serpihan Kaca", desc: "Pecahan ruangan yang kolaps ketika validasi gagal." },
+      { id: "Abu Perak", desc: "Abu kontrak yang terbakar saat ia memilih membebaskanmu." },
+      { id: "Lentera Gelap", desc: "Cahaya redup di atas meja tempatmu tetap tinggal." },
+      { id: "Selot Crimson", desc: "Kunci perak pengikat di balik pintu yang tak pernah terbuka." },
+      { id: "Cincin Janji", desc: "Lingkaran perak tipis yang tergambar di jari manismu." },
+      { id: "Salinan Asli", desc: "Lembar kontrak bertanda tanganmu sendiri." }
     ];
+
+    const ENDING_TO_RELIC = {
+      "BAD END — Input Ditolak": "Pena Patah",
+      "BAD END — Sistem Kolaps": "Serpihan Kaca",
+      "GOOD END — Dibebaskan oleh Vespera": "Abu Perak",
+      "DARK END — Tersisa di Meja Gelap": "Lentera Gelap",
+      "YANDERE END — Kontrak Permanen": "Selot Crimson",
+      "TRUE MARRIAGE END — Kontrak Seumur Hidup": "Cincin Janji",
+      "SECRET TRUE GOOD END — Pemilik Kontrak Kelima": "Salinan Asli"
+    };
+
+    function syncRelicsFromEndings() {
+      const unlockedEnds = loadProgress().unlocked_endings || [];
+      unlockedEnds.forEach(function (endName) {
+        if (ENDING_TO_RELIC[endName]) unlockRelic(ENDING_TO_RELIC[endName]);
+      });
+    }
 
     const FLAG_LABELS = {
       inp_nama: "Menyerahkan Nama",
@@ -982,26 +1086,16 @@
 
         function getRelicIconSvg(id) {
       const icons = {
-        "Segel Nama": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-          + '<defs><radialGradient id="rSeal" cx="45%" cy="40%" r="55%"><stop offset="0%" stop-color="#d75f5f"/><stop offset="100%" stop-color="#6b1d22"/></radialGradient></defs>'
-          + '<circle cx="32" cy="32" r="25" fill="url(#rSeal)" stroke="#d7af87" stroke-width="1.6"/>'
-          + '<circle cx="32" cy="32" r="19" fill="none" stroke="#f5e3c3" stroke-opacity="0.45" stroke-width="1"/>'
-          + '<path d="M22 23 L32 43 L42 23" fill="none" stroke="#f5f5f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-          + '<circle cx="32" cy="19" r="2" fill="#f5e3c3"/>'
-          + '</svg>',
-        "Keping Takut": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-          + '<defs><linearGradient id="rFear" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e5f2f2"/><stop offset="55%" stop-color="#87afaf"/><stop offset="100%" stop-color="#1e3538"/></linearGradient></defs>'
-          + '<polygon points="32,6 48,26 40,58 24,58 16,26" fill="url(#rFear)" stroke="#f5f5f5" stroke-opacity="0.7" stroke-width="1.2"/>'
-          + '<polyline points="32,6 28,32 40,58" fill="none" stroke="#0c0c0c" stroke-opacity="0.35" stroke-width="1.4"/>'
-          + '<line x1="16" y1="26" x2="28" y2="32" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.1"/>'
-          + '</svg>',
-        "Tanda Kebohongan": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-          + '<defs><linearGradient id="rLie" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f5e3c3"/><stop offset="100%" stop-color="#8f5d38"/></linearGradient></defs>'
-          + '<path d="M16 14 Q32 8 48 14 L46 38 Q32 56 18 38 Z" fill="url(#rLie)" fill-opacity="0.88" stroke="#d75f5f" stroke-width="1.5"/>'
-          + '<path d="M22 28 Q26 24 30 28" fill="none" stroke="#0c0c0c" stroke-width="2" stroke-linecap="round"/>'
-          + '<path d="M34 28 Q38 24 42 28" fill="none" stroke="#0c0c0c" stroke-width="2" stroke-linecap="round"/>'
-          + '<polyline points="34,12 29,34 35,51" fill="none" stroke="#d75f5f" stroke-width="1.8"/>'
-          + '</svg>'
+        "Segel Nama": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="24" fill="#8f292e" stroke="#d7af87" stroke-width="1.8"/><circle cx="32" cy="32" r="18" fill="none" stroke="#f5e3c3" stroke-opacity="0.4"/><path d="M22 23 L32 43 L42 23" fill="none" stroke="#f5f5f5" stroke-width="3" stroke-linecap="round"/></svg>',
+        "Keping Takut": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="32,6 48,26 40,56 24,56 16,26" fill="#5e8c8e" stroke="#e5f2f2" stroke-width="1.4"/><polyline points="32,6 28,32 40,56" fill="none" stroke="#0c0c0c" stroke-opacity="0.45" stroke-width="1.5"/></svg>',
+        "Tanda Kebohongan": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M16 14 Q32 8 48 14 L46 38 Q32 56 18 38 Z" fill="#d7af87" stroke="#d75f5f" stroke-width="1.6"/><polyline points="34,12 29,34 35,51" fill="none" stroke="#d75f5f" stroke-width="2"/></svg>',
+        "Pena Patah": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 8 L44 34 L38 46 L26 46 L20 34 Z" fill="#e5e5e5"/><line x1="16" y1="42" x2="48" y2="20" stroke="#d75f5f" stroke-width="3"/><circle cx="32" cy="34" r="3" fill="#0c0c0c"/></svg>',
+        "Serpihan Kaca": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="18,12 46,16 38,52 16,44" fill="none" stroke="#d75f5f" stroke-width="2"/><polyline points="18,12 34,30 38,52" fill="none" stroke="#e5e5e5" stroke-width="1.8"/><line x1="34" y1="30" x2="46" y2="16" stroke="#e5e5e5" stroke-width="1.4"/></svg>',
+        "Abu Perak": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M22 48 C18 34, 30 28, 28 14 C36 22, 46 28, 42 48 Z" fill="#87af87" fill-opacity="0.7" stroke="#e5e5e5" stroke-width="1.2"/><circle cx="24" cy="18" r="2.2" fill="#e5e5e5"/><circle cx="42" cy="20" r="1.8" fill="#d7af87"/></svg>',
+        "Lentera Gelap": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M24 20 L40 20 L44 46 L20 46 Z" fill="#3a2c1d" stroke="#d7af87" stroke-width="1.8"/><circle cx="32" cy="34" r="7" fill="#d7af87" fill-opacity="0.85"/><line x1="22" y1="16" x2="42" y2="16" stroke="#808080" stroke-width="2"/></svg>',
+        "Selot Crimson": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="28" width="32" height="24" rx="4" fill="#d75f5f" stroke="#f5f5f5" stroke-width="1.4"/><path d="M22 28 V20 A10 10 0 0 1 42 20 V28" fill="none" stroke="#e5e5e5" stroke-width="3"/><circle cx="32" cy="40" r="3.5" fill="#0c0c0c"/></svg>',
+        "Cincin Janji": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="34" r="14" fill="none" stroke="#f5f5f5" stroke-width="2.6"/><circle cx="38" cy="34" r="14" fill="none" stroke="#d7af87" stroke-width="2.6"/><path d="M32 10 L34 16 L40 18 L34 20 L32 26 L30 20 L24 18 L30 16 Z" fill="#f5e3c3"/></svg>',
+        "Salinan Asli": '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="10" width="32" height="44" rx="2" fill="#1b1e1c" stroke="#e5e5e5" stroke-width="1.6"/><line x1="22" y1="22" x2="42" y2="22" stroke="#808080" stroke-width="1.5"/><line x1="22" y1="30" x2="38" y2="30" stroke="#808080" stroke-width="1.5"/><path d="M22 42 Q28 36 33 42 T41 40" fill="none" stroke="#87af87" stroke-width="2"/></svg>'
       };
       return icons[id] || '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="16" width="32" height="32" rx="4" fill="none" stroke="#383838" stroke-dasharray="4 4" stroke-width="1.5"/><circle cx="32" cy="32" r="3" fill="#484848"/></svg>';
     }
@@ -1036,6 +1130,7 @@
       return '<div class="relic-panel">'
         + '<div class="relic-head">RELIK KONTRAK (' + done + '/' + MAX_RELICS + ') &mdash; <span class="dim">klik relik terbuka untuk detail</span></div>'
         + '<div class="relic-grid">' + cells + '</div>'
+        + (done >= MAX_RELICS && secretNodes.length > 0 ? '<button class="merge-btn" id="btn-merge-relics">Satukan 10 Relik Kontrak</button>' : '')
         + '</div>';
     }
 
@@ -1125,6 +1220,7 @@
 
     function unlockEnding(name) {
       const prog = loadProgress();
+      if (ENDING_TO_RELIC[name]) unlockRelic(ENDING_TO_RELIC[name]);
       if (!prog.unlocked_endings.includes(name)) {
         prog.unlocked_endings.push(name);
         saveProgress(prog);
@@ -1202,6 +1298,7 @@
       currentChoices = [];
       if (skipTyping) skipTyping();
 
+      syncRelicsFromEndings();
       const unlocked = new Set(loadProgress().unlocked_endings);
       const ratio = formatRatio(unlocked);
       const title = storyData.title || "Protokol Kontrak Kelima";
@@ -1219,6 +1316,9 @@
         '</div>' +
         renderRelicVaultHtml() +
         '<div class="tip">Tip: tekan Space / Enter atau ketuk layar untuk skip teks. Audio ambient hujan otomatis aktif (tekan a untuk mute).</div>';
+
+      const mergeBtn = document.getElementById("btn-merge-relics");
+      if (mergeBtn) mergeBtn.addEventListener("click", startMergeRitual);
 
       screen.querySelectorAll("[data-relic]").forEach(function (el) {
         el.addEventListener("click", function () {
@@ -1280,6 +1380,46 @@
         clearOverlay();
         setMood("dusk");
       });
+    }
+
+    function startMergeRitual() {
+      if (!secretNodes || secretNodes.length === 0) return;
+      setMood("void");
+      const stage = document.createElement("div");
+      stage.className = "ritual-stage";
+      let dots = "";
+      for (let i = 0; i < MAX_RELICS; i++) {
+        const ang = (i / MAX_RELICS) * Math.PI * 2 - Math.PI / 2;
+        const x = Math.round(Math.cos(ang) * 88);
+        const y = Math.round(Math.sin(ang) * 88);
+        dots += '<div class="ritual-dot" style="transform:translate(' + x + 'px,' + y + 'px);"></div>';
+      }
+      stage.innerHTML =
+        '<div class="ritual-ring" id="r-ring">' + dots + '<div class="ritual-core"></div></div>' +
+        '<div class="ritual-line" id="r-l1">10/10 Relik Kontrak terverifikasi.</div>' +
+        '<div class="ritual-line" id="r-l2">Seluruh fragmen menyatu ke dalam ingatan Vespera...</div>' +
+        '<div class="ritual-line final" id="r-l3">KONTRAK KELIMA TERBUKA</div>';
+      document.body.appendChild(stage);
+
+      setTimeout(function () {
+        document.getElementById("r-ring").classList.add("converge");
+        document.getElementById("r-l1").classList.add("show");
+        if (typeof playNote === "function") playNote(220, 1.8, 0.1);
+      }, 250);
+      setTimeout(function () {
+        document.getElementById("r-l2").classList.add("show");
+        if (typeof playNote === "function") playNote(261.6, 1.8, 0.11);
+      }, 1500);
+      setTimeout(function () {
+        document.getElementById("r-l3").classList.add("show");
+        if (typeof playNote === "function") playNote(110, 2.8, 0.15);
+      }, 2900);
+      setTimeout(function () {
+        stage.remove();
+        const st = freshState();
+        st.node_id = secretNodes[0].id;
+        startGame(st);
+      }, 4500);
     }
 
     function renderGallery() {
