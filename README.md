@@ -1,9 +1,9 @@
 # Lady Vespera
 
-*Protokol Kontrak Kelima* — game Interactive Fiction (teks murni berbasis terminal) yang dibangun dengan **100% Python 3 Standard Library**. Tanpa engine berat, tanpa dependency eksternal, tanpa instalasi ribet.
+*Lady Vespera* — game Interactive Fiction (teks murni berbasis terminal) yang dibangun dengan **100% Python 3 Standard Library**. Tanpa engine berat, tanpa dependency eksternal, tanpa instalasi ribet.
 
 ## Fitur
-- Narasi bercabang (INPUT -> VALIDATION -> PROCESS -> OUTPUT) dengan sistem stats, flags, dan items
+- Narasi bercabang dengan sistem stats, flags, dan items
 - 10 Ending Utama dengan Galeri Ending permanen (progress.json)
 - Animasi ketik + Fast-Tap (tekan Space/Enter/tombol apa pun untuk langsung lompat teks, atau ketik f untuk toggle mode cepat)
 - Multi-Slot Save (Slot 1-3), riwayat dialog (b), dan ekspor transkrip (e)
