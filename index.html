@@ -361,8 +361,8 @@
           '<div class="bold crimson">RESET PROGRES &amp; SAVE?</div>' +
           '<div class="dim" style="margin:6px 0 8px;">Semua ending terbuka dan Save Slot 1&ndash;3 di browser ini akan dihapus.</div>' +
           '<div class="choices">' +
-            '<button class="choice-btn secret" id="confirm-reset"><span class="choice-num">1.</span><span class="choice-txt">Ya, reset ke 0/10</span></button>' +
-            '<button class="choice-btn" id="close-ov"><span class="choice-num">x.</span><span class="dim">Batal</span></button>' +
+            '<button class="choice-btn secret" id="confirm-reset"><span class="choice-num">Y.</span><span class="choice-txt">Ya, reset ke 0/10</span></button>' +
+            '<button class="choice-btn" id="close-ov"><span class="choice-num">N.</span><span class="dim">Batal</span></button>' +
           '</div>' +
         '</div>';
       document.getElementById("confirm-reset").addEventListener("click", function () {
@@ -690,6 +690,11 @@
       }
 
       const k = ev.key.toLowerCase();
+      if (document.getElementById("confirm-reset")) {
+        if (k === "y") document.getElementById("confirm-reset").click();
+        else if (k === "n" || k === "escape") clearOverlay();
+        return;
+      }
       if (viewMode === "menu") {
         if (k === "1") startGame(freshState());
         else if (k === "2") openLoadPanel(true);
