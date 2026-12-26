@@ -180,6 +180,7 @@
   <div class="wrap" id="app">
     <div class="topbar" id="topbar" style="display:none;">
       <button id="btn-fast" title="f">f=fast</button>
+      <button id="btn-audio" title="a">a=audio</button>
       <button id="btn-save" title="s">s=save</button>
       <button id="btn-load" title="l">l=load</button>
       <button id="btn-info" title="i">i=info</button>
@@ -203,6 +204,7 @@
     const topbar = document.getElementById("topbar");
     const toastEl = document.getElementById("toast");
     const btnFast = document.getElementById("btn-fast");
+    const btnAudio = document.getElementById("btn-audio");
 
     let storyData = null;
     let nodesMap = {};
@@ -215,6 +217,162 @@
     let typing = false;
     let skipTyping = null;
     let toastTimer = null;
+
+    
+    // === Web Audio API Ambient Engine (0 KB) ===
+    let audioCtx = null;
+    let masterGain = null;
+    let audioEnabled = true;
+    let audioStarted = false;
+    let tickCounter = 0;
+
+    function updateAudioBtn() {
+      if (!btnAudio) return;
+      btnAudio.classList.toggle("active", audioEnabled && audioStarted);
+      btnAudio.textContent = audioEnabled ? "a=audio:ON" : "a=audio:OFF";
+    }
+
+    function initAudio() {
+      if (audioStarted) {
+        if (audioCtx && audioCtx.state === "suspended" && audioEnabled) {
+          audioCtx.resume().catch(function () {});
+        }
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // 1. Hujan lembut (brown/pink noise buffer)
+        const bufSize = audioCtx.sampleRate * 3;
+        const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const out = noiseBuf.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const white = Math.random() * 2 - 1;
+          out[i] = (lastOut + (0.04 * white)) / 1.04;
+          lastOut = out[i];
+          out[i] *= 2.4;
+        }
+        const rainSrc = audioCtx.createBufferSource();
+        rainSrc.buffer = noiseBuf;
+        rainSrc.loop = true;
+
+        const rainFilter = audioCtx.createBiquadFilter();
+        rainFilter.type = "bandpass";
+        rainFilter.frequency.value = 650;
+        rainFilter.Q.value = 0.45;
+
+        const rainGain = audioCtx.createGain();
+        rainGain.gain.value = 0.18;
+
+        rainSrc.connect(rainFilter);
+        rainFilter.connect(rainGain);
+        rainGain.connect(masterGain);
+        rainSrc.start();
+
+        // 2. Dark ambient drone halus (A1 + E2 detuned + LFO napas pelan)
+        const drone1 = audioCtx.createOscillator();
+        const drone2 = audioCtx.createOscillator();
+        drone1.type = "sine";
+        drone2.type = "triangle";
+        drone1.frequency.value = 55;
+        drone2.frequency.value = 82.4;
+
+        const droneFilter = audioCtx.createBiquadFilter();
+        droneFilter.type = "lowpass";
+        droneFilter.frequency.value = 180;
+
+        const droneGain = audioCtx.createGain();
+        droneGain.gain.value = 0.09;
+
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.12;
+        lfoGain.gain.value = 0.035;
+        lfo.connect(lfoGain);
+        lfoGain.connect(droneGain.gain);
+
+        drone1.connect(droneFilter);
+        drone2.connect(droneFilter);
+        droneFilter.connect(droneGain);
+        droneGain.connect(masterGain);
+
+        drone1.start();
+        drone2.start();
+        lfo.start();
+
+        audioStarted = true;
+        if (audioEnabled) {
+          masterGain.gain.exponentialRampToValueAtTime(0.42, audioCtx.currentTime + 1.8);
+        }
+        updateAudioBtn();
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      initAudio();
+      audioEnabled = !audioEnabled;
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        if (audioEnabled) {
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+          masterGain.gain.exponentialRampToValueAtTime(0.42, now + 0.6);
+        } else {
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+        }
+      }
+      updateAudioBtn();
+      showToast(">> Audio: " + (audioEnabled ? "ON" : "OFF"), "sage");
+    }
+
+    function playTick(ch) {
+      if (!audioEnabled || !audioCtx || !masterGain || audioCtx.state !== "running") return;
+      if (ch === " " || ch === "\n" || ch === "\t") return;
+      tickCounter++;
+      if (tickCounter % 3 !== 0) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = 420 + Math.random() * 90;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.028, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.03);
+      } catch (e) {}
+    }
+
+    function playEndChord(isSecret) {
+      if (!audioEnabled || !audioCtx || !masterGain || audioCtx.state !== "running") return;
+      try {
+        const now = audioCtx.currentTime;
+        const freqs = isSecret ? [55, 65.4, 82.4] : [110, 164.8, 220];
+        freqs.forEach(function (f) {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.07, now + 0.25);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 2.9);
+        });
+      } catch (e) {}
+    }
 
     function showToast(msg, cls) {
       toastEl.className = "status-msg " + (cls || "sage");
@@ -343,7 +501,7 @@
           '<button class="choice-btn" data-act="gallery"><span class="choice-num">3.</span><span>Galeri Ending</span></button>' +
           '<button class="choice-btn" data-act="reset"><span class="choice-num">4.</span><span class="dim">Reset Progres</span></button>' +
         '</div>' +
-        '<div class="tip">Tip: tekan Space / Enter atau ketuk layar saat teks berjalan untuk langsung skip animasi ketik.</div>';
+        '<div class="tip">Tip: tekan Space / Enter atau ketuk layar untuk skip teks. Audio ambient hujan otomatis aktif (tekan a untuk mute).</div>';
 
       screen.querySelectorAll("[data-act]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -559,6 +717,7 @@
     }
 
     function startGame(initialState) {
+      initAudio();
       state = initialState;
       viewMode = "play";
       topbar.style.display = "flex";
@@ -727,6 +886,7 @@
       }
       if (viewMode === "play") {
         if (k === "f") toggleFast();
+        else if (k === "a") toggleAudio();
         else if (k === "s") openSavePanel();
         else if (k === "l") openLoadPanel(false);
         else if (k === "i") openInfoPanel();
@@ -741,6 +901,8 @@
     });
 
     btnFast.addEventListener("click", toggleFast);
+    if (btnAudio) btnAudio.addEventListener("click", toggleAudio);
+    updateAudioBtn();
     document.getElementById("btn-save").addEventListener("click", openSavePanel);
     document.getElementById("btn-load").addEventListener("click", function () { openLoadPanel(false); });
     document.getElementById("btn-info").addEventListener("click", openInfoPanel);
