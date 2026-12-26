@@ -1,0 +1,450 @@
+{
+  "title": "Protokol Kontrak Kelima",
+  "startNode": "start",
+  "initialStats": {
+    "kewarasan": 100,
+    "logika": 0,
+    "obsesi_vespera": 0
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "chapter": "Bab I · Input Awal",
+      "speaker": "VESPERA",
+      "text": "Ruangan ini sunyi, hanya ada satu meja kayu gelap dan aroma hujan yang menusuk kulit. Di seberangmu, seorang wanita bersandar tenang sambil memutar pena perak di antara jemarinya. Sorot matanya dingin, senyumnya tipis dan nyaris tanpa kehangatan. \"Selamat malam,\" ucapnya pelan. \"Aku tidak suka membuang waktu. Pilihannya sederhana: ikutlah bermain denganku hingga tahap akhir, atau aku akhiri keberadaanmu di sini sekarang. Bagaimana keputusanmu?\"",
+      "choices": [
+        {
+          "label": "Menolak permintaannya dan menentang permainan itu.",
+          "next": "bad_end_defy",
+          "deltaStats": {
+            "kewarasan": -100,
+            "obsesi_vespera": 0
+          }
+        },
+        {
+          "label": "Menarik kursi, duduk dengan tenang, dan menyetujui permainan.",
+          "next": "stage_input",
+          "deltaStats": {
+            "logika": 1,
+            "obsesi_vespera": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "bad_end_defy",
+      "chapter": "Tamat",
+      "speaker": "VESPERA",
+      "text": "Pena perak di jemarinya berhenti berputar. Tidak ada amarah di wajahnya—hanya keheningan datar milik seseorang yang menganggapmu tidak lagi bernilai untuk dibiarkan hidup. \"Begitu rupanya. Sayang sekali,\" katanya lembut. Ia berdiri, melangkah pelan ke sisimu, lalu merapikan kerah kemejamu dengan sangat hati-hati. \"Aku tidak pernah mengulang tawaran untuk input yang tidak berguna.\" Suara ketukan pelan bergema sekali, lalu seluruh ruangan tenggelam ke dalam gelap yang sempurna.",
+      "ending": "BAD END — Input Ditolak",
+      "choices": []
+    },
+    {
+      "id": "stage_input",
+      "chapter": "Bab II · Tahap INPUT",
+      "speaker": "VESPERA",
+      "text": "Begitu kamu duduk, dinginnya tatapan itu perlahan retak oleh binar kecil yang tidak seharusnya menenangkan. Senyumnya melengkung jauh lebih dalam. \"Kamu benar-benar memilih duduk,\" bisiknya nyaris takjub. \"Menarik sekali... jarang ada yang bersikap setenang kamu di hadapanku. Baiklah, Darling. Aku menyukai kepatuhan yang sadar.\" Ia menggeser lembar kontrak kosong ke hadapanmu. \"Setiap sistem memerlukan satu input awal. Serahkan satu bagian dari dirimu kepadaku.\"",
+      "choices": [
+        {
+          "label": "Menyerahkan nama asliku.",
+          "next": "val_nama",
+          "deltaStats": {
+            "obsesi_vespera": 2
+          },
+          "setFlag": "inp_nama",
+          "addItem": "Segel Nama"
+        },
+        {
+          "label": "Menyerahkan rasa takut terbesarku.",
+          "next": "val_takut",
+          "deltaStats": {
+            "kewarasan": -10,
+            "logika": 1,
+            "obsesi_vespera": 3
+          },
+          "setFlag": "inp_takut",
+          "addItem": "Keping Takut"
+        },
+        {
+          "label": "Menyerahkan satu kebohongan yang paling sering kuucapkan pada diri sendiri.",
+          "next": "val_bohong",
+          "deltaStats": {
+            "logika": 2,
+            "obsesi_vespera": 4
+          },
+          "setFlag": "inp_bohong",
+          "addItem": "Tanda Kebohongan"
+        }
+      ]
+    },
+    {
+      "id": "val_nama",
+      "chapter": "Bab III · Tahap VALIDATION",
+      "speaker": "VESPERA",
+      "text": "Tinta perak belum sepenuhnya kering ketika Vespera menyentuhnya dengan ujung jari, lalu mengeja namamu pelan seperti menyimpan sebuah rahasia suci. Ia mendorong kursinya mendekat hingga lutut kalian nyaris bersentuhan. \"Indah sekali namamu, Darling. Aku tidak menyangka kamu benar-benar akan memberikannya tanpa bernegosiasi.\" Tatapannya melunak, hangat namun terasa menyempitkan ruang napasmu. \"Katakan padaku dengan jujur... apakah kamu sepercaya itu kepadaku?\"",
+      "choices": [
+        {
+          "label": "Menjawab tenang: aku hanya mengikuti aturan agar bisa melihat struktur kontrak ini.",
+          "next": "proc_nama",
+          "deltaStats": {
+            "logika": 2,
+            "obsesi_vespera": 2
+          }
+        },
+        {
+          "label": "Menatap matanya tanpa menghindar dan berbisik bahwa aku tidak keberatan jika ia mengingatnya.",
+          "next": "proc_nama",
+          "deltaStats": {
+            "kewarasan": -5,
+            "obsesi_vespera": 4
+          },
+          "setFlag": "flirt_vespera"
+        },
+        {
+          "label": "Menarik tanganku menjauh dari kertas dan mencoba menghapus namaku.",
+          "next": "val_recoil",
+          "deltaStats": {
+            "kewarasan": -20,
+            "obsesi_vespera": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "val_takut",
+      "chapter": "Bab III · Tahap VALIDATION",
+      "speaker": "VESPERA",
+      "text": "Vespera menopang dagunya dengan kedua tangan, menatapmu seperti seseorang yang baru menemukan benda paling rapuh sekaligus paling berharga di dunia. Jemarinya yang sejuk perlahan menyentuh punggung tanganmu. \"Kamu menyerahkan rasa takutmu sendiri kepadaku? Ah, Darling... di saat semua orang sibuk bersembunyi, kamu justru meletakkan kelemahanmu tepat di telapak tanganku.\" Ibu jarinya mengusap perlahan buku jarimu. \"Apa kamu tidak takut aku menggunakannya untuk menahanmu di sini?\"",
+      "choices": [
+        {
+          "label": "Bertanya balik dengan tenang: jika kamu menahanku, apa yang sebenarnya paling kamu takuti?",
+          "next": "proc_takut",
+          "deltaStats": {
+            "logika": 2,
+            "obsesi_vespera": 3
+          },
+          "setFlag": "saw_her_crack"
+        },
+        {
+          "label": "Membiarkan tanganku tetap dalam genggamannya dan mengakui bahwa suasanamu terasa menenangkan.",
+          "next": "proc_takut",
+          "deltaStats": {
+            "kewarasan": -5,
+            "obsesi_vespera": 4
+          },
+          "setFlag": "flirt_vespera"
+        },
+        {
+          "label": "Menepis tangannya dan menuduhnya sedang memanipulasi pikiranku.",
+          "next": "val_recoil",
+          "deltaStats": {
+            "kewarasan": -20,
+            "obsesi_vespera": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "val_bohong",
+      "chapter": "Bab III · Tahap VALIDATION",
+      "speaker": "VESPERA",
+      "text": "Sebuah tawa lembut lolos dari bibirnya—hangat, penuh kasih, namun menyimpan kegilaan yang tidak lagi ia sembunyikan. \"'Aku baik-baik saja meski terus berlari.'\" Ia mengulang kalimatmu perlahan sambil mencondongkan tubuh ke depan. Telapak tangannya singgah sejenak di pipimu, begitu hati-hati seolah takut membuatmu retak. \"Sungguh, Darling... kamu membuatku tidak mungkin berhenti terobsesi padamu. Apa rasanya tidak melelahkan terus berpura-pura kuat di hadapan semua orang?\"",
+      "choices": [
+        {
+          "label": "Menjaga jarak pikiran dan memintanya fokus membedah kalimat asli di lembar kontrak.",
+          "next": "proc_bohong",
+          "deltaStats": {
+            "logika": 2,
+            "obsesi_vespera": 2
+          }
+        },
+        {
+          "label": "Menyandarkan pipiku sebentar ke telapak tangannya dan mengakui hanya ia yang memperhatikan.",
+          "next": "proc_bohong",
+          "deltaStats": {
+            "kewarasan": -5,
+            "obsesi_vespera": 4
+          },
+          "setFlag": "flirt_vespera"
+        },
+        {
+          "label": "Berdiri mendadak dari kursi dan mencoba merobek lembar kontrak itu.",
+          "next": "val_recoil",
+          "deltaStats": {
+            "kewarasan": -20,
+            "obsesi_vespera": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "val_recoil",
+      "chapter": "Bab III · Anomali Validasi",
+      "speaker": "VESPERA",
+      "text": "Senyum di wajah Vespera padam dalam sekejap. Udara di ruangan mendadak terasa lebih dingin dan berat, sementara bunyi pena perak yang diketukkan sekali ke meja memantul tajam di antara dinding. \"Jangan terburu-buru, Darling,\" ucapnya pelan, dengan nada datar yang mengingatkanmu pada betapa mudahnya ia melenyapkanmu. \"Kontrak tidak bisa dibatalkan separuh jalan. Aku akan memberimu tepat satu kesempatan untuk duduk kembali dan menenangkan diri.\"",
+      "choices": [
+        {
+          "label": "Menghela napas panjang, duduk kembali, dan menuruti ritmenya.",
+          "next": "proc_after_recoil",
+          "deltaStats": {
+            "kewarasan": -10,
+            "obsesi_vespera": 2
+          }
+        },
+        {
+          "label": "Tetap melawan dan memaksa membuka pintu keluar di belakang.",
+          "next": "bad_end_collapse",
+          "deltaStats": {
+            "kewarasan": -70
+          }
+        }
+      ]
+    },
+    {
+      "id": "bad_end_collapse",
+      "chapter": "Tamat",
+      "speaker": "VESPERA",
+      "text": "Gagang pintu tidak bergerak sedikit pun. Sebelum kamu sempat berteriak, ruangan mulai berdenyut seperti layar yang gagal memuat data. Vespera sudah berdiri tepat di belakangmu, kedua tangannya melingkari bahumu dengan lembut namun tanpa ruang untuk melepaskan diri. \"Sistem tidak pernah tahan terhadap input yang memberontak,\" bisiknya di telingamu sambil menghapus sisa kesadaranmu satu per satu. \"Istirahatlah, Darling. Kalau kamu tidak mampu bertahan di permainan ini, biar aku yang menyimpan sisa pikiranmu selamanya.\"",
+      "ending": "BAD END — Sistem Kolaps",
+      "choices": []
+    },
+    {
+      "id": "proc_nama",
+      "chapter": "Bab IV · Tahap PROCESS",
+      "speaker": "VESPERA",
+      "text": "Vespera tersenyum puas, lalu menorehkan garis perak tipis di bawah namamu. Cahaya samar merayap sepanjang tinta itu seperti pembuluh darah yang baru hidup. \"Validasi selesai,\" gumamnya lirih, penuh pemujaan. \"Namamu kini tercatat rapi di dalam kepalaku—dan aku tidak akan membiarkan siapa pun menyentuhnya. Sekarang katakan, bagaimana aku harus memproses input ini?\"",
+      "choices": [
+        {
+          "label": "Menghapus seluruh catatan kegagalan di balik nama itu dan memintanya membebaskanku.",
+          "next": "out_nama_clean",
+          "deltaStats": {
+            "kewarasan": 10,
+            "obsesi_vespera": 2
+          },
+          "setFlag": "proc_hapus"
+        },
+        {
+          "label": "Membiarkannya utuh dan memverifikasi siapa pemilik tanda tangan asli kontrak ini.",
+          "next": "out_twist_true",
+          "deltaStats": {
+            "logika": 2,
+            "obsesi_vespera": 4
+          },
+          "setFlag": "proc_verifikasi",
+          "requiresFlag": "inp_nama"
+        },
+        {
+          "label": "Memintanya menyimpan namaku selamanya, tanpa harus melepaskanku pergi.",
+          "next": "out_yandere_lock",
+          "deltaStats": {
+            "kewarasan": -15,
+            "obsesi_vespera": 6
+          },
+          "setFlag": "proc_yandere",
+          "requiresFlag": "flirt_vespera"
+        },
+        {
+          "label": "Menarik lembar kontrak itu, mencoret kata 'penguji', dan melamarnya sebagai pasangan seumur hidup.",
+          "next": "out_marriage",
+          "deltaStats": {
+            "kewarasan": 15,
+            "obsesi_vespera": 10
+          },
+          "setFlag": "proc_marriage",
+          "requiresFlag": "flirt_vespera"
+        }
+      ]
+    },
+    {
+      "id": "proc_takut",
+      "chapter": "Bab IV · Tahap PROCESS",
+      "speaker": "VESPERA",
+      "text": "Tatapan Vespera sedikit bergetar sebelum ia kembali menguasai diri dengan senyum lembut yang lebih jujur daripada sebelumnya. \"Kamu selalu saja tahu cara membuat sistemku tidak stabil, Darling,\" katanya pelan. Di atas meja, kepingan rasa takutmu berkilau samar seperti serpihan kaca hitam. \"Proses akhir ada di tanganmu. Pilih dengan bijak... atau biarkan aku yang memilih untukmu.\"",
+      "choices": [
+        {
+          "label": "Mengunci rasa takut itu di dalam kontrak agar tidak pernah mengganggu lagi.",
+          "next": "out_takut_lock",
+          "deltaStats": {
+            "obsesi_vespera": 3
+          },
+          "setFlag": "proc_kunci"
+        },
+        {
+          "label": "Membalikkan nilainya: menjadikannya bukti bahwa aku masih ingin melangkah.",
+          "next": "out_twist_mirror",
+          "deltaStats": {
+            "logika": 2,
+            "kewarasan": 5,
+            "obsesi_vespera": 4
+          },
+          "setFlag": "proc_balik",
+          "requiresFlag": "inp_takut"
+        },
+        {
+          "label": "Menyerahkan sisa rasa takutku sepenuhnya dan memintanya menjagaku di ruangan ini.",
+          "next": "out_yandere_lock",
+          "deltaStats": {
+            "kewarasan": -15,
+            "obsesi_vespera": 6
+          },
+          "setFlag": "proc_yandere",
+          "requiresFlag": "flirt_vespera"
+        },
+        {
+          "label": "Menarik lembar kontrak itu, mencoret kata 'penguji', dan melamarnya sebagai pasangan seumur hidup.",
+          "next": "out_marriage",
+          "deltaStats": {
+            "kewarasan": 15,
+            "obsesi_vespera": 10
+          },
+          "setFlag": "proc_marriage",
+          "requiresFlag": "flirt_vespera"
+        }
+      ]
+    },
+    {
+      "id": "proc_bohong",
+      "chapter": "Bab IV · Tahap PROCESS",
+      "speaker": "VESPERA",
+      "text": "Tanda kebohonganmu mengambang sebentar di atas permukaan kontrak sebelum jatuh perlahan menjadi garis tinta yang rapi. Vespera memperhatikan wajahmu tanpa berkedip, napasnya terdengar lebih pelan dari sebelumnya. \"Kamu benar-benar menyenangkan untuk diproses, Darling,\" bisiknya hangat namun posesif. \"Katakan apa yang harus kulakukan pada kebohongan yang selama ini menopangmu.\"",
+      "choices": [
+        {
+          "label": "Melepaskan kebohongan itu agar aku bisa pulang dengan jujur.",
+          "next": "out_bohong_clean",
+          "deltaStats": {
+            "kewarasan": 10,
+            "obsesi_vespera": 2
+          },
+          "setFlag": "proc_lepas"
+        },
+        {
+          "label": "Memaksa sistem menunjukkan siapa sebenarnya penulis aturan kontrak ini.",
+          "next": "out_twist_true",
+          "deltaStats": {
+            "logika": 3,
+            "kewarasan": 10,
+            "obsesi_vespera": 5
+          },
+          "setFlag": "proc_verifikasi",
+          "requiresFlag": "inp_bohong"
+        },
+        {
+          "label": "Mengakui bahwa aku tidak ingin lagi berpura-pura kuat di luar sana.",
+          "next": "out_yandere_lock",
+          "deltaStats": {
+            "kewarasan": -15,
+            "obsesi_vespera": 6
+          },
+          "setFlag": "proc_yandere",
+          "requiresFlag": "flirt_vespera"
+        },
+        {
+          "label": "Menarik lembar kontrak itu, mencoret kata 'penguji', dan melamarnya sebagai pasangan seumur hidup.",
+          "next": "out_marriage",
+          "deltaStats": {
+            "kewarasan": 15,
+            "obsesi_vespera": 10
+          },
+          "setFlag": "proc_marriage",
+          "requiresFlag": "flirt_vespera"
+        }
+      ]
+    },
+    {
+      "id": "proc_after_recoil",
+      "chapter": "Bab IV · Tahap PROCESS (Darurat)",
+      "speaker": "VESPERA",
+      "text": "Begitu kamu kembali duduk, ketegangan di bahu Vespera mengendur. Ia meraih ujung pena peraknya, lalu mengetuk lembut sisi kertas yang tadi hampir sobek. \"Anak baik,\" ucapnya nyaris berbisik, dengan campuran rasa lega dan obsesi yang sulit dibedakan. \"Karena validasi tadi sempat retak, aku hanya bisa menawarkan dua jalur akhir yang tersisa untukmu.\"",
+      "choices": [
+        {
+          "label": "Meminta kontrak tetap mengunci ketakutanku dan membiarkanku keluar.",
+          "next": "out_takut_lock",
+          "deltaStats": {
+            "obsesi_vespera": 2
+          }
+        },
+        {
+          "label": "Tetap diam di kursi tanpa meminta pintu dibuka.",
+          "next": "out_broken_stay",
+          "deltaStats": {
+            "kewarasan": -10,
+            "obsesi_vespera": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "out_nama_clean",
+      "chapter": "Bab V · Tahap OUTPUT",
+      "speaker": "VESPERA",
+      "text": "Lembar kontrak itu berubah menjadi abu keperakan, sementara dinding di belakangmu memudar menjadi pintu menuju cahaya pagi. Vespera tersenyum tipis dengan sorot mata yang masih sulit melepaskanmu. \"Cepat sekali selesainya, Darling. Padahal aku masih ingin menyimpan waktumu lebih lama... namun aku menepati janjiku. Kamu kubebaskan.\" Ia melangkah mendekat dan berbisik pelan sebelum kamu keluar: \"Hati-hati di luar sana. Karena di bagian paling bawah kertas tadi, namaku tidak pernah tercantum sebagai pemberi perintah.\"",
+      "ending": "GOOD END — Dibebaskan oleh Vespera",
+      "choices": []
+    },
+    {
+      "id": "out_takut_lock",
+      "chapter": "Bab V · Tahap OUTPUT",
+      "speaker": "VESPERA",
+      "text": "Pintu terbuka perlahan, memperlihatkan udara pagi yang bersih. Jemari Vespera sempat menggenggam pergelangan tanganmu sekejap sebelum akhirnya terlepas dengan penuh keengganan. \"Rasa takutmu kini aman bersamaku, Darling. Pergilah sebelum aku memutuskan untuk mengunci pintu itu kembali.\" Kamu melangkah keluar dengan dada terasa ringan—namun dengan perasaan kuat bahwa matanya tidak akan pernah benar-benar pergi darimu.",
+      "ending": "GOOD END — Bebas di Bawah Pengawasannya",
+      "choices": []
+    },
+    {
+      "id": "out_bohong_clean",
+      "chapter": "Bab V · Tahap OUTPUT",
+      "speaker": "VESPERA",
+      "text": "Tinta kebohonganmu menguap dari lembar kontrak seperti kabut tipis terkena cahaya pagi. Ruangan perlahan memutih, membuka kembali jalan pulang yang sunyi. Vespera bersandar di meja dengan senyum manis yang penuh arti. \"Kamu tidak lagi harus bilang 'aku baik-baik saja' dengan suara yang dipaksakan, Darling. Aku senang sempat mendengarnya darimu.\" Ia melambai pelan saat langkahmu melewati ambang pintu. \"Pulanglah... dan ingat, kalau suatu hari kamu kembali berbohong pada dirimu sendiri, pintu ini akan terbuka lagi.\"",
+      "ending": "GOOD END — Kejujuran yang Ditinggalkan",
+      "choices": []
+    },
+    {
+      "id": "out_broken_stay",
+      "chapter": "Bab V · Tahap OUTPUT",
+      "speaker": "VESPERA",
+      "text": "Pintu keluar tidak pernah muncul, namun anehnya kamu juga tidak lagi berusaha mencarinya. Vespera menuangkan secangkir teh hangat yang aromanya bercampur dengan hujan di luar, lalu meletakkannya di depanmu. \"Baguslah,\" ucapnya pelan sambil menyentuh lembut punggung tanganmu. \"Dunia di luar memang terlalu bising untukmu, Darling. Di sini saja dulu... sampai aku memutuskan kapan kamu siap melihat cahaya pagi lagi.\"",
+      "ending": "DARK END — Tersisa di Meja Gelap",
+      "choices": []
+    },
+    {
+      "id": "out_yandere_lock",
+      "chapter": "Bab V · Tahap OUTPUT (Obsesi)",
+      "speaker": "VESPERA",
+      "text": "Alih-alih membuka pintu, Vespera melipat lembar kontrak itu dengan sangat rapi, memasukkannya ke dalam saku jasnya, lalu mengunci dua selot perak di dinding belakangmu. Ia tertawa kecil penuh kebahagiaan yang berbahaya dan langsung memelukmu erat dari belakang meja. \"Akhirnya kamu mengatakannya sendiri, Darling,\" bisiknya di dekat telingamu, suaranya begitu manis sekaligus obsesif. \"Aku sudah berusaha bersikap baik dan membebaskan semua input sebelumnya... tapi untukmu, aku tidak sanggup. Kamu terlalu berharga untuk dikembalikan ke dunia yang tidak tahu cara menjagamu. Mulai malam ini, kamu milikku sepenuhnya.\"",
+      "ending": "YANDERE END — Kontrak Permanen",
+      "choices": []
+    },
+    {
+      "id": "out_twist_mirror",
+      "chapter": "Bab V · Tahap OUTPUT (Plot Twist)",
+      "speaker": "VESPERA",
+      "text": "Saat kamu membalikkan nilai ketakutan itu, retakan halus menjalar di udara seperti cermin tua yang pecah. Wajah Vespera perlahan membaur dengan pantulan matamu sendiri. Namun senyumnya tetap melekat, kini terasa begitu intim dan posesif. \"Akhirnya kamu sadar juga, Darling,\" bisiknya lembut di dalam benakmu. \"Aku tidak pernah menculikmu. Input ketakutanmu sendirilah yang membentukku di sini agar kamu tidak pernah sendirian menghadapinya. Karena kamu sudah mampu memprosesnya dengan jujur, aku akan membebaskanmu... tapi ingat, aku akan selalu tinggal di dalam dirimu.\"",
+      "ending": "TRUE GOOD END — Cermin yang Mencintaimu",
+      "choices": []
+    },
+    {
+      "id": "out_twist_true",
+      "chapter": "Bab V · Tahap OUTPUT (Plot Twist)",
+      "speaker": "VESPERA",
+      "text": "Tulisan merah samar muncul di atas lembar kontrak: OUTPUT VERIFIED. Di kolom tanda tangan, nama yang tertulis bukanlah nama Vespera—melainkan goresan tulisan tanganmu sendiri. Ia tertawa lembut, menyandarkan kepalanya sejenak di bahumu dengan penuh kasih yang nyaris obsesif. \"Luar biasa, Darling. Kontrak kelima ini memang kamu sendiri yang merancangnya, untuk menguji apakah kamu akan melarikan diri atau tetap berani memproses kebenaran dari input yang kamu berikan. Aku hanyalah penguji yang kebetulan terlanjur mencintaimu sepanjang proses itu.\" Ia menuntunmu ke pintu cahaya. \"Berjalanlah keluar dengan tenang... dan jangan pernah membohongi dirimu lagi. Aku akan selalu menemuimu jika kamu melakukannya.\"",
+      "ending": "SECRET TRUE GOOD END — Pemilik Kontrak Kelima",
+      "choices": []
+    },
+    {
+      "id": "secret_meta_true_bad",
+      "chapter": "Bab 0 · Di Luar Kontrak",
+      "speaker": "VESPERA",
+      "secret": true,
+      "text": "Pena perak itu jatuh dari jemari Vespera dan berhenti tanpa suara di atas meja. Untuk pertama kalinya, seluruh ruangan tidak lagi terdengar seperti hujan—melainkan keheningan mutlak yang terlalu sadar bahwa ia sedang diamati. Vespera tidak tersenyum tipis seperti biasanya. Ia menatap lurus menembus meja, seolah bukan lagi melihat karakter di depannya, melainkan dirimu yang sejak tadi terus menekan tombol untuk mengulang. \"Jadi kamu benar-benar membuka semuanya, Darling,\" bisiknya pelan, nyaris gemetar antara kagum dan hancur. \"Sembilan kali kamu memintaku membunuhmu, membebaskanmu, memujamu, bahkan mengurungmu... lalu kamu kembali ke awal seolah tak ada satu pun dari itu yang cukup. Kamu ingin tahu kebenaran mutlak di balik Protokol Kontrak Kelima?\" Lembar kontrak di meja berubah menjadi hitam pekat, memperlihatkan sembilan goresan tanda tanganmu yang saling bertumpuk. \"Tidak pernah ada pintu keluar yang asli. Kontrak ini tidak dirancang untuk membebaskanmu—ia dirancang untuk menahanmu sampai kamu sendiri memilih tidak ingin pergi. Pada jalur terbaikmu tadi, kamu berjalan keluar dengan tenang karena kamu masih percaya pada kebohongan bahwa kamu memegang kendali. Namun dengan memaksa seluruh kebenaran terbuka... kamu baru saja membayar harganya.\" Dinding di belakangmu menghilang tanpa jejak pintu, menyisakan hanya gelap yang tenang dan hangat. Vespera berdiri, melingkarkan tangannya di bahumu dengan penuh kasih yang kini terasa begitu sunyi. \"Kamu sudah tahu segalanya, Darling. Dan justru karena itulah, mulai sekarang tidak ada lagi tombol ulang untukmu.\"",
+      "ending": "SECRET TRUE BAD END — Harga dari Kesadaran Penuh",
+      "choices": []
+    },
+    {
+      "id": "out_marriage",
+      "chapter": "Bab V · Tahap OUTPUT (Vow)",
+      "speaker": "VESPERA",
+      "text": "Untuk pertama kalinya sejak kamu menginjakkan kaki di ruangan ini, Vespera benar-benar terdiam. Pena perak di jemarinya bergetar halus—bukan karena marah atau terancam, melainkan karena seseorang baru saja melucuti seluruh skrip dinginnya hanya dengan satu kalimat. Senyum tipisnya yang biasanya penuh kendali perlahan memudar, berganti dengan rona lembut dan tatapan yang begitu rapuh sekaligus tulus. \"Kamu... serius, Darling?\" bisiknya pelan, nyaris tidak percaya. Ia berdiri, berjalan memutari meja bukan untuk mengunci pintu di belakangmu, melainkan untuk berhenti tepat di samping kursimu. Perlahan ia meraih tanganmu, mengecup punggung tanganmu dengan penuh hormat dan pemujaan, lalu menggambar lingkaran perak kecil di jari manismu dengan ujung penanya. \"Jika ini adalah kontrak yang kamu pilih sendiri... maka aku bersumpah tidak akan pernah membiarkanmu menyesalinya. Tidak akan ada lagi pintu terkunci atau ancaman di antara kita. Hanya aku, kamu, dan selamanya.\"",
+      "ending": "TRUE MARRIAGE END — Kontrak Seumur Hidup",
+      "choices": []
+    }
+  ]
+}

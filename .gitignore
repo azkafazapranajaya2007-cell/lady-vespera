@@ -1,0 +1,6 @@
+saves/
+progress.json
+log_cerita.txt
+*.bak
+*.tmp
+__pycache__/
