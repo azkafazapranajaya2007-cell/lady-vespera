@@ -680,6 +680,28 @@
       document.getElementById("close-ov").addEventListener("click", clearOverlay);
     }
 
+        function findNodeByEnding(endingName) {
+      return (storyData.nodes || []).find(function (n) { return n.ending === endingName; }) || null;
+    }
+
+    function openEndingPreview(endingName) {
+      const node = findNodeByEnding(endingName);
+      if (!node) return;
+      setMood(moodForNode(node.id));
+      const colorCls = node.secret ? "crimson" : "sage";
+      overlay.innerHTML =
+        '<div class="modal">' +
+          '<div class="bold ' + colorCls + '">' + escapeHtml(node.ending) + '</div>' +
+          '<div class="end-art">' + getEndingArtSvg(node.id) + '</div>' +
+          '<div class="dim" style="font-size:13px;margin-top:6px;">' + escapeHtml(normalizeText(node.text || "")) + '</div>' +
+          '<div class="choices"><button class="choice-btn" id="close-ov"><span class="choice-num">x.</span><span class="dim">Tutup</span></button></div>' +
+        '</div>';
+      document.getElementById("close-ov").addEventListener("click", function () {
+        clearOverlay();
+        setMood("dusk");
+      });
+    }
+
     function renderGallery() {
       viewMode = "gallery";
       setMood("dusk");
@@ -695,7 +717,7 @@
 
       mainEnds.forEach(function (e, i) {
         if (unlocked.has(e)) {
-          html += '<div><span class="sage">[&#10003;]</span> ' + (i + 1) + '. ' + escapeHtml(e) + '</div>';
+          html += '<button class="choice-btn" style="padding:2px 4px;width:100%;" data-preview="' + escapeHtml(e) + '"><span class="sage">[&#10003;]</span><span>' + (i + 1) + '. ' + escapeHtml(e) + '</span></button>';
         } else {
           html += '<div class="dim">[ ] ' + (i + 1) + '. ??? (Belum terbuka)</div>';
         }
@@ -705,7 +727,7 @@
       if (unlockedSecrets.length > 0) {
         html += '<div class="rule">' + makeRule("-") + '</div>';
         unlockedSecrets.forEach(function (e, i) {
-          html += '<div class="crimson">[!] ' + (mainEnds.length + i + 1) + '. ' + escapeHtml(e) + '</div>';
+          html += '<button class="choice-btn secret" style="padding:2px 4px;width:100%;" data-preview="' + escapeHtml(e) + '"><span class="crimson">[!]</span><span class="crimson">' + (mainEnds.length + i + 1) + '. ' + escapeHtml(e) + '</span></button>';
         });
       }
 
@@ -713,6 +735,11 @@
         '<div class="choices"><button class="choice-btn" id="btn-back-menu"><span class="choice-num">&laquo;</span><span>Kembali ke Menu Utama</span></button></div>';
 
       screen.innerHTML = html;
+      screen.querySelectorAll("[data-preview]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openEndingPreview(btn.getAttribute("data-preview"));
+        });
+      });
       document.getElementById("btn-back-menu").addEventListener("click", renderMenu);
     }
 
