@@ -385,6 +385,28 @@
       letter-spacing: 0.12em;
       margin-top: 8px;
     }
+    #menu-choices {
+      align-items: center;
+      gap: 10px;
+    }
+    #menu-choices .choice-btn {
+      justify-content: center;
+      text-align: center;
+      min-width: 240px;
+      padding: 8px 18px;
+      letter-spacing: 0.04em;
+    }
+    #menu-choices .choice-btn:hover,
+    #menu-choices .choice-btn:focus-visible {
+      color: var(--amber);
+      background: rgba(215, 175, 135, 0.08);
+    }
+    .menu-tip {
+      text-align: center;
+    }
+    .relic-head {
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -1338,13 +1360,13 @@
           '<div class="subtitle">Ending Terbuka: ' + escapeHtml(ratio) + '</div>' +
         '</div>' +
         '<div class="choices" id="menu-choices">' +
-          '<button class="choice-btn" data-act="new"><span class="choice-num">1.</span><span>Mulai Cerita Baru</span></button>' +
-          '<button class="choice-btn" data-act="load"><span class="choice-num">2.</span><span>Muat Save (Slot 1&ndash;3)</span></button>' +
-          '<button class="choice-btn" data-act="gallery"><span class="choice-num">3.</span><span>Galeri Ending</span></button>' +
-          '<button class="choice-btn" data-act="reset"><span class="choice-num">4.</span><span class="dim">Reset Progres</span></button>' +
+          '<button class="choice-btn" data-act="new"><span>Mulai Cerita Baru</span></button>' +
+          '<button class="choice-btn" data-act="load"><span>Muat Save (Slot 1&ndash;3)</span></button>' +
+          '<button class="choice-btn" data-act="gallery"><span>Galeri Ending</span></button>' +
+          '<button class="choice-btn" data-act="reset"><span class="dim">Reset Progres</span></button>' +
         '</div>' +
         renderRelicVaultHtml() +
-        '<div class="tip">Tip: tekan Space / Enter atau ketuk layar untuk skip teks. Audio ambient hujan otomatis aktif (tekan a untuk mute).</div>';
+        '<div class="tip menu-tip">Tip: tekan Space / Enter atau ketuk layar untuk skip teks. Klik a=audio di atas untuk menyalakan musik.</div>';
 
       const mergeBtn = document.getElementById("btn-merge-relics");
       if (mergeBtn) mergeBtn.addEventListener("click", startMergeRitual);
